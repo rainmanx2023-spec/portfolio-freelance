@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rainmanx2023-spec.github.io/portfolio/sitemap.xml

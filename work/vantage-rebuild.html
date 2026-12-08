@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; style-src-attr 'none'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vantage Website Rebuild Study — Roy Xiong</title>
+<meta name="title-en" content="Vantage Website Rebuild Study — Roy Xiong">
+<meta name="title-zh" content="Vantage 網站重建研究 — Roy Xiong">
+<meta name="title-ja" content="Vantage Webサイト再構築研究 — Roy Xiong">
+<meta name="description" content="Independent reconstruction study of the public Vantage website: a 4,506-page inventory reduced to 16 template families, rebuilt as 11 hi-fi pages with a 193-token design system.">
+<meta name="theme-color" content="#0E0F0E">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Vantage Website Rebuild Study — Roy Xiong">
+<meta property="og:description" content="A 4,506-page trading website taken apart from evidence and rebuilt: 16 template families, 193 tokens, 34 components, 11 hi-fi pages.">
+<meta property="og:image" content="https://rainmanx2023-spec.github.io/portfolio-freelance/assets/og.png">
+<meta property="og:url" content="https://rainmanx2023-spec.github.io/portfolio-freelance/work/vantage-rebuild.html">
+<link rel="canonical" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/vantage-rebuild.html">
+<link rel="preload" href="../fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/AlbertSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/boot.js"></script>
+<script src="../js/lenis.min.js" defer></script><script src="../js/main.js" defer></script><script src="../js/fx.js" defer></script><script src="../js/case.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main" data-zh="跳到主要內容" data-ja="コンテンツへスキップ">Skip to content</a>
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../index.html" aria-label="Roy Xiong, home" data-zh-label="Roy Xiong，首頁" data-ja-label="Roy Xiong、ホーム">Roy Xiong</a>
+    <nav class="nav lbl" aria-label="Primary navigation" data-zh-label="主要導覽" data-ja-label="主要ナビゲーション">
+      <a href="../index.html#work" aria-current="page" data-zh="作品" data-ja="ケーススタディ">Work</a>
+      <a href="../index.html#services" data-zh="服務" data-ja="サービス">Services</a>
+      <a href="../index.html#process" data-zh="合作方式" data-ja="進め方">Process</a>
+      <a href="../index.html#contact" data-zh="聯絡" data-ja="連絡">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language" data-zh-label="語言" data-ja-label="言語">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+    </div>
+  </div>
+</header>
+
+<nav class="thumb lbl" aria-label="Quick navigation" data-zh-label="快速導覽" data-ja-label="クイックナビゲーション">
+  <a href="../index.html#work" data-zh="作品" data-ja="ケーススタディ">Work</a>
+  <a href="../index.html#services" data-zh="服務" data-ja="サービス">Services</a>
+  <a href="../index.html#contact" data-zh="聯絡" data-ja="連絡">Contact</a>
+</nav>
+
+<main id="main" tabindex="-1">
+  <div class="wrap chap-break">
+    <p class="crumb mono"><span data-zh="獨立重建研究 · 2026" data-ja="独立再構築研究 · 2026">Independent reconstruction study · 2026</span></p>
+    <h1 class="c-title" id="ct" data-zh="網站重建" data-ja="Webサイト再構築">Website rebuild</h1>
+    <p class="copy u-mt16" data-zh="這是對 Vantage 公開網站的獨立重建研究，與 Vantage 無客戶或合作關係。研究對象的公開網站在此：" data-ja="これはVantageの公開Webサイトに対する独立した再構築研究であり、Vantageとの顧客関係や提携関係はありません。研究対象の公開サイトはこちらです。">This is an independent reconstruction study of the public Vantage website, with no client or partnership relationship. The public website under study:</p>
+    <p class="copy"><a href="https://www.vantagemarkets.com/trading-platform/" target="_blank" rel="noopener" data-zh="Vantage 公開網站" data-ja="Vantage公開サイト">vantagemarkets.com</a></p>
+    <p class="copy u-mt16"><a href="vantage.html" data-zh="回到第一章：2024 行動介面" data-ja="第1章に戻る：2024年モバイルインターフェース">Back to chapter one: the 2024 mobile interface</a></p>
+    <nav class="chap-nav lbl" aria-label="Study sections" data-zh-label="研究章節" data-ja-label="研究セクション">
+      <a href="#inventory" data-zh="盤點" data-ja="棚卸し">Inventory</a>
+      <a href="#system" data-zh="設計系統" data-ja="デザインシステム">System</a>
+      <a href="#pages" data-zh="入口與工具頁" data-ja="入口とユーティリティ">Pages</a>
+      <a href="#account-opening" data-zh="開戶流程" data-ja="口座開設フロー">Account opening</a>
+    </nav>
+  </div>
+
+  <div class="wrap">
+    <dl class="meta">
+      <div><dt class="mono" data-zh="年份與性質">Year and type</dt><dd data-zh="2026 · 獨立重建專案">2026 · Independent reconstruction study</dd></div>
+      <div><dt class="mono" data-zh="範圍" data-ja="範囲">Scope</dt><dd data-zh="全站盤點、設計系統、網頁流程、文案定稿、Figma 驗證">Site inventory, design system, web flows, final copy, Figma QA</dd></div>
+      <div><dt class="mono" data-zh="盤點與系統">Inventory and system</dt><dd data-zh="249 項盤點分母 · 193 個 token 值">249 inventory items · 193 token values</dd></div>
+      <div><dt class="mono" data-zh="成品">Output</dt><dd data-zh="11 頁 Hi-Fi，桌機與手機共 22 幀">11 hi-fi pages · 22 frames at 1440 and 390</dd></div>
+    </dl>
+  </div>
+
+
+  <section class="cs" id="inventory">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="2026 網站重建">2026 website rebuild</div>
+        <div>
+          <h2 data-zh="把一個交易網站，拆到可以逐頁重建。">A trading website, taken apart until every page could be rebuilt.</h2>
+          <p data-zh="這是一個以公開網站為標的的獨立重建專案，與 Vantage 沒有委託或合作關係。我先建立全站盤點與設計 token，再重建入口頁、站內工具、開戶流程與登入頁，讓每一頁都能回到同一套外殼、元件與文案規則。">This is an independent reconstruction of a public website. There is no client or partnership relationship with Vantage. I started with a full-site inventory and design tokens, then rebuilt the entry pages, site tools, the account-opening flow and the login page, so every page returns to the same shell, components and copy rules.</p>
+        </div>
+      </div>
+      <div class="cs-body"><div>
+        <p class="big" data-zh="從 249 項盤點分母出發，我完成了 11 頁桌機與手機 Hi-Fi，共 22 幀；其中完整開戶流程六步、申請結果與客戶入口登入已全數重建完成。其餘頁面保留規格與定稿文案，不用盤點數字冒充全站成品。">From a 249-item inventory, I completed 11 pages as desktop and mobile hi-fi, 22 frames in total. The full six-step account-opening flow, the application outcome and the client-portal login are all rebuilt. The remaining pages stay as specifications and finalized copy; the inventory count is not dressed up as finished pages.</p>
+        <ul class="ledger u-mt24">
+          <li><b>249</b><span data-zh="項盤點分母：247 個頁面與流程，加上兩個文章版型">inventory items: 247 pages and flows, plus two article templates</span></li>
+          <li><b>193</b><span data-zh="個 token 值，組成重建用的設計系統">token values in the rebuild design system</span></li>
+          <li><b>11</b><span data-zh="頁完成的 Hi-Fi，每頁都有 1440 與 390 兩幀">hi-fi pages completed, each at 1440 and 390</span></li>
+        </ul>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="cs alt">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="問題與做法">Problem and approach</div>
+        <div>
+          <h2 data-zh="只挑幾頁重畫，最先失去的是流程之間的一致性。">Rebuild only a few pages, and the first thing lost is consistency between flows.</h2>
+          <p data-zh="原站把行銷內容、帳戶資訊、搜尋、公告與高風險表單放在同一套導覽下。開戶尤其明顯：使用者要依序處理居住地、登入資料、推薦碼、驗證碼與證明文件。每一步的欄位、說明與返回路徑都不同，卻必須看起來像同一次申請，也必須讓使用者隨時知道自己在哪一步、剛完成了什麼、下一步要做什麼。">The live site puts marketing content, account information, search, notices and high-risk forms under one navigation. Account opening shows it most clearly: residence, login details, a referral code, a verification code and documents, in that order. Every step has different fields, explanations and ways back, yet it has to read as one application, and the applicant has to know where they are, what they just finished and what comes next.</p>
+          <p data-zh="我負責全站盤點、資訊架構整理、token 建立、英文文案定稿、Figma Hi-Fi 建置與逐頁驗證。重建保留原站版面順序、內容與品牌色；這不是替原站提出新視覺，目標是證明我能把大型公開產品拆成可建置、可檢查、可交接的設計系統與頁面。">I owned the inventory, the information architecture, the tokens, the final English copy, the Figma hi-fi build and the page-by-page verification. The rebuild keeps the original layout order, content and brand colors. It does not propose a new look for the site; it shows I can take a large public product apart into a design system and pages that can be built, checked and handed over.</p>
+        </div>
+      </div>
+      <div class="cs-body"><ul class="principles">
+        <li><b data-zh="先盤點，再建置">Inventory before build</b><span data-zh="原始盤點共 1,591 列；覆蓋分母 249 項。1,324 篇文章以兩個版型涵蓋，不逐篇製作，也不把文章數量寫成逐頁完成數。">The raw inventory ran to 1,591 rows; the coverage denominator is 249 items. The 1,324 articles are covered by two templates, not rebuilt one by one, and the article count is never reported as finished pages.</span></li>
+        <li><b data-zh="先做系統，再做頁面">System before pages</b><span data-zh="193 個 token 值先定下來，內容頁與表單頁共用揭露列、導覽、頁尾與按鈕元件，六步之間不需重新辨認外殼。">With 193 token values fixed first, content and form pages share the disclosure bar, navigation, footer and buttons, so the shell never has to be relearned between steps.</span></li>
+        <li><b data-zh="文案先定稿，畫面不自補">Copy finalized first</b><span data-zh="英文文案在建置前逐頁定稿。費率、監管、見證與服務端選項沒有可靠來源時不寫入畫面；地區、驗證碼與檔案欄保持空值。">English copy was finalized page by page before building. Fees, regulation, testimonials and server-side options without a reliable source stay out; region, code and file fields stay empty.</span></li>
+        <li><b data-zh="每一頁都讀回與截圖驗證">Every page read back and checked</b><span data-zh="完成標準是逐幀檢查文字、全 Poppins、無韓文、無佔位字、隱藏節點歸零，並以桌機與手機截圖確認沒有裁切與橫向溢出。">Done means every frame checked: wording, Poppins throughout, no Korean, no placeholder text, zero hidden nodes, and desktop and mobile screenshots with no clipping or horizontal overflow.</span></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="cs" id="system">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="設計系統">Design system</div>
+        <div>
+          <h2 data-zh="系統分成三層，每一層都能直接檢查。">The system, in three levels you can inspect.</h2>
+          <p data-zh="切換三個分頁：token 直接以色票與字級呈現；元件是從成品頁裁出的真實畫面；頁面版型並列內容頁與表單頁兩種外殼。">Switch between the three levels: tokens as swatches and type sizes, components as real crops from the finished pages, and the two page templates side by side.</p>
+        </div>
+      </div>
+      <div data-tabs>
+        <div class="ctabs" role="tablist" aria-label="System levels" data-zh-label="系統層級">
+          <button type="button" class="ctab" role="tab" id="sys-tab-1" aria-controls="sys-panel-1" aria-selected="true">Tokens</button>
+          <button type="button" class="ctab" role="tab" id="sys-tab-2" aria-controls="sys-panel-2" aria-selected="false" tabindex="-1" data-zh="元件">Components</button>
+          <button type="button" class="ctab" role="tab" id="sys-tab-3" aria-controls="sys-panel-3" aria-selected="false" tabindex="-1" data-zh="頁面版型">Page templates</button>
+        </div>
+        <div class="cpanel" role="tabpanel" id="sys-panel-1" aria-labelledby="sys-tab-1">
+          <div class="swatch-group"><span class="mono" data-zh="淺色語意色彩">Semantic colors, light</span><ul class="swatches">
+            <li class="sw-002329"><b>#002329</b><span data-zh="主文字">main text</span></li>
+            <li class="sw-D43D14"><b>#D43D14</b><span data-zh="主按鈕">primary action</span></li>
+            <li class="sw-034854"><b>#034854</b><span data-zh="次按鈕">secondary action</span></li>
+            <li class="sw-E2E2E2"><b>#E2E2E2</b><span data-zh="邊框">borders</span></li>
+            <li class="sw-FFFFFF"><b>#FFFFFF</b><span data-zh="頁面底色">page surface</span></li>
+            <li class="sw-6B7A80"><b>#6B7A80</b><span data-zh="灰階次要文字">secondary text, gray ramp</span></li>
+          </ul></div>
+          <ul class="counts u-mt24">
+            <li><b>105</b><span data-zh="基礎值">Primitive values</span><small data-zh="色階、間距與字級的原始值">Raw color, spacing and type values</small></li>
+            <li><b>41</b><span data-zh="淺色語意值">Semantic, light</span><small data-zh="淺色介面的角色值">Role values for light surfaces</small></li>
+            <li><b>41</b><span data-zh="深色語意值">Semantic, dark</span><small data-zh="深色介面的角色值">Role values for dark surfaces</small></li>
+            <li><b>6</b><span data-zh="展示值">Showcase values</span><small data-zh="深色展示情境">Dark showcase contexts</small></li>
+          </ul>
+          <ul class="roles">
+            <li data-zh="字體統一使用 Poppins；桌機 H1 40px、手機 H1 24px，正文 16px 與 14px。">Poppins throughout. H1 is 40px on desktop and 24px on mobile; body text is 16px and 14px.</li>
+            <li data-zh="頁首高度桌機 60px、手機 44px；按鈕與欄位圓角 4px，觸控目標至少 44px。">The header is 60px on desktop and 44px on mobile. Buttons and fields use a 4px radius, with touch targets of at least 44px.</li>
+          </ul>
+        </div>
+        <div class="cpanel" role="tabpanel" id="sys-panel-2" aria-labelledby="sys-tab-2" hidden>
+          <div class="comp-grid">
+            <figure class="screen-shot wide"><img src="../assets/img/vw-c01.webp" srcset="../assets/img/vw-c01-400.webp 400w, ../assets/img/vw-c01-800.webp 800w, ../assets/img/vw-c01.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="105" alt="C01 navigation crop from the rebuilt home page" loading="lazy" decoding="async"><figcaption data-zh="C01 導覽：每一頁共用，含揭露列與頁首。">C01 navigation: shared by every page, disclosure bar and header.</figcaption></figure>
+            <figure class="screen-shot"><img src="../assets/img/vw-c07.webp" srcset="../assets/img/vw-c07-400.webp 400w, ../assets/img/vw-c07.webp 510w" sizes="(max-width: 760px) 100vw, 540px" width="510" height="150" alt="C07 primary action button, Continue your application" loading="lazy" decoding="async"><figcaption data-zh="C07 主按鈕：開戶六步與登入頁的送出動作都用它。">C07 primary action: the submit action across the six opening steps and login.</figcaption></figure>
+            <figure class="screen-shot nat"><img src="../assets/img/vw-c08.webp" width="200" height="140" alt="C08 secondary action button, Clear, in dark teal" loading="lazy" decoding="async"><figcaption data-zh="C08 次按鈕：深青色，承接清除與次要動作，如搜尋頁的 Clear。">C08 secondary action: dark teal, for clearing and secondary actions such as Clear on the search page.</figcaption></figure>
+            <figure class="screen-shot wide"><img src="../assets/img/vw-c23.webp" srcset="../assets/img/vw-c23-400.webp 400w, ../assets/img/vw-c23-800.webp 800w, ../assets/img/vw-c23.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="470" alt="C23 footer crop with Help Center and risk wording" loading="lazy" decoding="async"><figcaption data-zh="C23 頁尾：每一頁共用，含 Help Center 與風險揭露句。">C23 footer: shared by every page, with the Help Center link and risk wording.</figcaption></figure>
+          </div>
+        </div>
+        <div class="cpanel" role="tabpanel" id="sys-panel-3" aria-labelledby="sys-tab-3" hidden>
+          <div class="duo duo-2">
+            <figure class="screen-shot"><img src="../assets/img/vw-p002-d.webp" srcset="../assets/img/vw-p002-d-400.webp 400w, ../assets/img/vw-p002-d-800.webp 800w, ../assets/img/vw-p002-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1887" alt="Content page template: site search, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="內容頁版型：站內搜尋。揭露列、行銷導覽、麵包屑、工作區、頁尾。">Content template: site search. Disclosure bar, marketing navigation, breadcrumb, work area, footer.</figcaption></figure>
+            <figure class="screen-shot"><img src="../assets/img/vw-step1-d.webp" srcset="../assets/img/vw-step1-d-400.webp 400w, ../assets/img/vw-step1-d-800.webp 800w, ../assets/img/vw-step1-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1390" alt="Form page template: account opening step 1, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="表單頁版型：開戶第 1 步。同一套導覽與頁尾，頁首改為流程版，工作區換成表單與步驟指示。">Form template: account opening step 1. The same navigation and footer, a process header, and a form with a step indicator.</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs alt" id="pages">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="入口與工具頁">Entry and utility pages</div>
+        <div>
+          <h2 data-zh="首頁、搜尋與一頁維護公告。">Home, search, and a maintenance notice.</h2>
+        </div>
+      </div>
+
+      <h3 data-zh="P001 首頁">P001 · Home</h3>
+      <p class="copy u-mt10" data-zh="首頁不是只重畫 Hero。促銷、點差、產品分頁、App、支援、FAQ 與結尾 CTA 都回到原站順序，長頁仍由同一套導覽、按鈕與頁尾收束。">The home page is not just a redrawn hero. Promotions, spreads, product tabs, the app section, support, FAQ and the closing call to action all return to the original order, and one navigation, button set and footer hold the long page together.</p>
+      <div class="duo">
+        <figure class="screen-shot"><img src="../assets/img/vw-p001-d.webp" srcset="../assets/img/vw-p001-d-400.webp 400w, ../assets/img/vw-p001-d-800.webp 800w, ../assets/img/vw-p001-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="5338" alt="Rebuilt Vantage home page, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="首頁完整長頁：揭露列、導覽、產品區與頁尾一次看完。">The full home page: disclosure bar, navigation, product sections and footer in one frame.</figcaption></figure>
+        <figure class="screen-shot m-shot"><img src="../assets/img/vw-p001-m.webp" srcset="../assets/img/vw-p001-m-400.webp 400w, ../assets/img/vw-p001-m.webp 780w" sizes="(max-width: 760px) 34vw, 300px" width="780" height="13070" alt="Rebuilt Vantage home page, mobile frame" loading="lazy" decoding="async"><figcaption data-zh="手機版首頁：同一內容直向重新編排，閱讀順序不變。">The home page on mobile: the same content re-stacked vertically, reading order unchanged.</figcaption></figure>
+      </div>
+
+      <h3 class="u-mt28" data-zh="P002 站內搜尋">P002 · Site search</h3>
+      <p class="copy u-mt10" data-zh="搜尋頁把輸入、分類、結果與分頁放在同一條工作路徑上。結果列使用已定稿頁面的標題與原站路徑，不編造搜尋結果。">Search puts the input, category, results and pagination on one working path. Result rows use the titles and paths of pages that were actually finalized; no search results are invented.</p>
+      <div class="duo">
+        <figure class="screen-shot"><img src="../assets/img/vw-p002-d.webp" srcset="../assets/img/vw-p002-d-400.webp 400w, ../assets/img/vw-p002-d-800.webp 800w, ../assets/img/vw-p002-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1887" alt="Rebuilt site search page, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="站內搜尋：搜尋表單、結果與分頁。">Site search: form, results and pagination.</figcaption></figure>
+        <figure class="screen-shot m-shot"><img src="../assets/img/vw-p002-m.webp" width="390" height="1623" alt="Rebuilt site search page, mobile frame" loading="lazy" decoding="async"><figcaption data-zh="手機版搜尋：表單與結果直向堆疊。">Search on mobile: form and results stacked.</figcaption></figure>
+      </div>
+
+      <h3 class="u-mt28" data-zh="P003 系統維護">P003 · System maintenance</h3>
+      <p class="copy u-mt10" data-zh="維護頁保留服務、狀態、開始、結束、時區與最後更新六個欄位。定稿沒有可用的維護事件時，畫面直接呈現目前沒有公告，不虛構日期或事故。手機版把六欄改成兩行三欄。">The maintenance page keeps six fields: service, status, start, end, time zone and last updated. With no real maintenance event in the final copy, the page states plainly that there is no notice, instead of inventing dates or incidents. On mobile the six columns become two rows of three.</p>
+      <div class="duo">
+        <figure class="screen-shot"><img src="../assets/img/vw-p003-d.webp" srcset="../assets/img/vw-p003-d-400.webp 400w, ../assets/img/vw-p003-d-800.webp 800w, ../assets/img/vw-p003-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1298" alt="Rebuilt system maintenance page, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="系統維護：六欄維護表格與無公告狀態。">System maintenance: the six-field table and the no-notice state.</figcaption></figure>
+        <figure class="screen-shot m-shot"><img src="../assets/img/vw-p003-m.webp" srcset="../assets/img/vw-p003-m-400.webp 400w, ../assets/img/vw-p003-m.webp 780w" sizes="(max-width: 760px) 34vw, 300px" width="780" height="1972" alt="Rebuilt system maintenance page, mobile frame" loading="lazy" decoding="async"><figcaption data-zh="手機版維護頁：六欄改成兩行三欄。">Maintenance on mobile: six fields reflowed to two rows of three.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs" id="account-opening">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="開戶流程">Account opening</div>
+        <div>
+          <h2 data-zh="六步，一次申請。">Six steps, one application.</h2>
+          <p data-zh="用步驟按鈕逐段檢查六步的畫面與任務；桌機與手機可以切換，申請結果是分開的分支，不是第七步。舞台只顯示每幀頂部，完整長幀用下方按鈕打開。">Step through the six screens and their tasks. Desktop and mobile frames can be switched, and the application outcome is a separate branch, not a seventh step. The stage shows the top of each frame; open the full frame with the button below.</p>
+        </div>
+      </div>
+      <div data-stepper>
+        <div class="stepper-ctl" role="tablist" aria-label="Account opening steps" data-zh-label="開戶步驟">
+          <button type="button" class="ctab step-btn" role="tab" aria-selected="true" data-img-d="../assets/img/vw-step1-crop-d.webp" data-set-d="../assets/img/vw-step1-crop-d-400.webp 400w, ../assets/img/vw-step1-crop-d-800.webp 800w, ../assets/img/vw-step1-crop-d.webp 1440w" data-img-m="../assets/img/vw-step1-crop-m.webp" data-set-m="../assets/img/vw-step1-crop-m.webp 390w" data-full-d="#full-step1-d" data-full-m="#full-step1-m" data-alt-d="Step 1, residence, desktop frame top" data-alt-m="Step 1, residence, mobile frame top" data-alt-d-zh="第 1 步，居住地，桌機幀頂部" data-alt-m-zh="第 1 步，居住地，手機幀頂部"><i>01</i><span data-zh="居住地">Residence</span></button>
+          <button type="button" class="ctab step-btn" role="tab" aria-selected="false" tabindex="-1" data-img-d="../assets/img/vw-step2-crop-d.webp" data-set-d="../assets/img/vw-step2-crop-d-400.webp 400w, ../assets/img/vw-step2-crop-d-800.webp 800w, ../assets/img/vw-step2-crop-d.webp 1440w" data-img-m="../assets/img/vw-step2-crop-m.webp" data-set-m="../assets/img/vw-step2-crop-m.webp 390w" data-full-d="#full-step2-d" data-full-m="#full-step2-m" data-alt-d="Step 2, login details, desktop frame top" data-alt-m="Step 2, login details, mobile frame top" data-alt-d-zh="第 2 步，登入資料，桌機幀頂部" data-alt-m-zh="第 2 步，登入資料，手機幀頂部"><i>02</i><span data-zh="登入資料">Login details</span></button>
+          <button type="button" class="ctab step-btn" role="tab" aria-selected="false" tabindex="-1" data-img-d="../assets/img/vw-step3-crop-d.webp" data-set-d="../assets/img/vw-step3-crop-d-400.webp 400w, ../assets/img/vw-step3-crop-d-800.webp 800w, ../assets/img/vw-step3-crop-d.webp 1440w" data-img-m="../assets/img/vw-step3-crop-m.webp" data-set-m="../assets/img/vw-step3-crop-m.webp 390w" data-full-d="#full-step3-d" data-full-m="#full-step3-m" data-alt-d="Step 3, referral code, desktop frame top" data-alt-m="Step 3, referral code, mobile frame top" data-alt-d-zh="第 3 步，推薦碼，桌機幀頂部" data-alt-m-zh="第 3 步，推薦碼，手機幀頂部"><i>03</i><span data-zh="推薦碼">Referral</span></button>
+          <button type="button" class="ctab step-btn" role="tab" aria-selected="false" tabindex="-1" data-img-d="../assets/img/vw-step4-crop-d.webp" data-set-d="../assets/img/vw-step4-crop-d-400.webp 400w, ../assets/img/vw-step4-crop-d-800.webp 800w, ../assets/img/vw-step4-crop-d.webp 1440w" data-img-m="../assets/img/vw-step4-crop-m.webp" data-set-m="../assets/img/vw-step4-crop-m.webp 390w" data-full-d="#full-step4-d" data-full-m="#full-step4-m" data-alt-d="Step 4, first login, desktop frame top" data-alt-m="Step 4, first login, mobile frame top" data-alt-d-zh="第 4 步，首次登入，桌機幀頂部" data-alt-m-zh="第 4 步，首次登入，手機幀頂部"><i>04</i><span data-zh="首次登入">First login</span></button>
+          <button type="button" class="ctab step-btn" role="tab" aria-selected="false" tabindex="-1" data-img-d="../assets/img/vw-step5-crop-d.webp" data-set-d="../assets/img/vw-step5-crop-d-400.webp 400w, ../assets/img/vw-step5-crop-d-800.webp 800w, ../assets/img/vw-step5-crop-d.webp 1440w" data-img-m="../assets/img/vw-step5-crop-m.webp" data-set-m="../assets/img/vw-step5-crop-m.webp 390w" data-full-d="#full-step5-d" data-full-m="#full-step5-m" data-alt-d="Step 5, one-time code, desktop frame top" data-alt-m="Step 5, one-time code, mobile frame top" data-alt-d-zh="第 5 步，驗證碼，桌機幀頂部" data-alt-m-zh="第 5 步，驗證碼，手機幀頂部"><i>05</i><span data-zh="驗證碼">One-time code</span></button>
+          <button type="button" class="ctab step-btn" role="tab" aria-selected="false" tabindex="-1" data-img-d="../assets/img/vw-step6-crop-d.webp" data-set-d="../assets/img/vw-step6-crop-d-400.webp 400w, ../assets/img/vw-step6-crop-d-800.webp 800w, ../assets/img/vw-step6-crop-d.webp 1440w" data-img-m="../assets/img/vw-step6-crop-m.webp" data-set-m="../assets/img/vw-step6-crop-m.webp 390w" data-full-d="#full-step6-d" data-full-m="#full-step6-m" data-alt-d="Step 6, documents, desktop frame top" data-alt-m="Step 6, documents, mobile frame top" data-alt-d-zh="第 6 步，文件，桌機幀頂部" data-alt-m-zh="第 6 步，文件，手機幀頂部"><i>06</i><span data-zh="文件">Documents</span></button>
+          <button type="button" class="ctab step-btn" role="tab" aria-selected="false" tabindex="-1" data-img-d="../assets/img/vw-outcome-crop-d.webp" data-set-d="../assets/img/vw-outcome-crop-d-400.webp 400w, ../assets/img/vw-outcome-crop-d-800.webp 800w, ../assets/img/vw-outcome-crop-d.webp 1440w" data-img-m="../assets/img/vw-outcome-crop-m.webp" data-set-m="../assets/img/vw-outcome-crop-m.webp 390w" data-full-d="#full-outcome-d" data-full-m="#full-outcome-m" data-alt-d="Application outcome branch, desktop frame top" data-alt-m="Application outcome branch, mobile frame top" data-alt-d-zh="申請結果分支，桌機幀頂部" data-alt-m-zh="申請結果分支，手機幀頂部"><span data-zh="申請結果分支">Outcome branch</span></button>
+        </div>
+        <div class="stepper-ctl">
+          <div class="ctabs device-ctl" role="group" aria-label="Frame size" data-zh-label="畫面尺寸">
+            <button type="button" class="ctab" data-device="d" aria-pressed="true" data-zh="桌機 1440">Desktop 1440</button>
+            <button type="button" class="ctab" data-device="m" aria-pressed="false" data-zh="手機 390">Mobile 390</button>
+          </div>
+        </div>
+        <div class="step-stage"><img class="step-img" src="../assets/img/vw-step1-crop-d.webp" srcset="../assets/img/vw-step1-crop-d-400.webp 400w, ../assets/img/vw-step1-crop-d-800.webp 800w, ../assets/img/vw-step1-crop-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="900" alt="Step 1, residence, desktop frame top" decoding="async"></div>
+        <div class="step-desc"><b data-zh="第 1 步 · 選擇居住地">Step 1 · Residence and declarations</b><p data-zh="先確認居住地與三項聲明，讓使用者在輸入個人資料前先知道申請條件；地區選單不預填假選項。">Residence and three declarations come first, so the applicant knows the conditions before entering personal data. The region menu is left empty rather than filled with invented options.</p></div>
+        <div class="step-desc" hidden><b data-zh="第 2 步 · 帳戶登入資料">Step 2 · Login details</b><p data-zh="建立 Email 與密碼，右欄同步放隱私說明，讓帳戶憑證與資料使用方式落在同一視線內。">Email and password are created here, with the privacy notice in the right column, so the credential and how the data is used stay in one line of sight.</p></div>
+        <div class="step-desc" hidden><b data-zh="第 3 步 · 推薦碼與申請送出">Step 3 · Referral and submit</b><p data-zh="推薦碼保持選填，送出前把核對申請獨立成區，避免使用者把檢查動作誤認成另一個欄位。">The referral code stays optional. Checking the application is its own block before submit, so the review is not mistaken for another field.</p></div>
+        <div class="step-desc" hidden><b data-zh="第 4 步 · 用新帳戶登入">Step 4 · First login</b><p data-zh="申請送出後以同一組憑證登入，並把忘記密碼放在協助欄，不讓救援路徑搶走主流程。">After submitting, the applicant signs in with the same credentials. Password reset sits in the help column, so the recovery path does not compete with the main flow.</p></div>
+        <div class="step-desc" hidden><b data-zh="第 5 步 · 確認一次性驗證碼">Step 5 · One-time code</b><p data-zh="驗證頁只保留一個輸入任務；右欄直接回答沒收到驗證碼時要去哪裡檢查，以及如何重寄。">The verification page keeps a single input task. The side column answers where to check when the code has not arrived, and how to resend it.</p></div>
+        <div class="step-desc" hidden><b data-zh="第 6 步 · 提交身份與地址文件">Step 6 · Identity and address documents</b><p data-zh="身份與地址文件分開說明、分開選檔，右欄持續顯示兩份文件各自的送交狀態。">Identity and address documents are explained and uploaded separately, and the right column keeps each document's submission status visible.</p></div>
+        <div class="step-desc" hidden><b data-zh="分支 · 申請結果">Branch · Application outcome</b><p data-zh="申請未核准不是第七步。它是流程結束後的結果分支，因此不顯示 Step 標籤，也不放送出鈕。畫面只保留結果、補件方式與返回客戶入口的路徑。">A declined application is not a seventh step. It is the branch after the flow ends, so it carries no step label and no submit button. The screen keeps the result, how to supply more documents, and the way back to the client portal.</p></div>
+        <p class="step-actions"><button type="button" class="btn ghost step-full" data-target="#full-step1-d"><span data-zh="查看完整畫面">View the full frame</span><span class="ar" aria-hidden="true"></span></button></p>
+      </div>
+
+      <h3 class="u-mt28" data-zh="完整長幀：桌機">Full frames · Desktop</h3>
+      <div class="gallery">
+        <figure><img id="full-step1-d" src="../assets/img/vw-step1-d.webp" srcset="../assets/img/vw-step1-d-400.webp 400w, ../assets/img/vw-step1-d-800.webp 800w, ../assets/img/vw-step1-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1390" alt="Step 1 residence, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="第 1 步 · 居住地">Step 1 · Residence</figcaption></figure>
+        <figure><img id="full-step2-d" src="../assets/img/vw-step2-d.webp" srcset="../assets/img/vw-step2-d-400.webp 400w, ../assets/img/vw-step2-d-800.webp 800w, ../assets/img/vw-step2-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1359" alt="Step 2 login details, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="第 2 步 · 登入資料">Step 2 · Login details</figcaption></figure>
+        <figure><img id="full-step3-d" src="../assets/img/vw-step3-d.webp" srcset="../assets/img/vw-step3-d-400.webp 400w, ../assets/img/vw-step3-d-800.webp 800w, ../assets/img/vw-step3-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1221" alt="Step 3 referral, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="第 3 步 · 推薦碼">Step 3 · Referral</figcaption></figure>
+        <figure><img id="full-step4-d" src="../assets/img/vw-step4-d.webp" srcset="../assets/img/vw-step4-d-400.webp 400w, ../assets/img/vw-step4-d-800.webp 800w, ../assets/img/vw-step4-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1359" alt="Step 4 first login, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="第 4 步 · 首次登入">Step 4 · First login</figcaption></figure>
+        <figure><img id="full-step5-d" src="../assets/img/vw-step5-d.webp" srcset="../assets/img/vw-step5-d-400.webp 400w, ../assets/img/vw-step5-d-800.webp 800w, ../assets/img/vw-step5-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1226" alt="Step 5 one-time code, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="第 5 步 · 驗證碼">Step 5 · One-time code</figcaption></figure>
+        <figure><img id="full-step6-d" src="../assets/img/vw-step6-d.webp" srcset="../assets/img/vw-step6-d-400.webp 400w, ../assets/img/vw-step6-d-800.webp 800w, ../assets/img/vw-step6-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1758" alt="Step 6 documents, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="第 6 步 · 文件">Step 6 · Documents</figcaption></figure>
+        <figure><img id="full-outcome-d" src="../assets/img/vw-outcome-d.webp" srcset="../assets/img/vw-outcome-d-400.webp 400w, ../assets/img/vw-outcome-d-800.webp 800w, ../assets/img/vw-outcome-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1160" alt="Application outcome, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="分支 · 申請結果">Branch · Outcome</figcaption></figure>
+      </div>
+      <h3 class="u-mt28" data-zh="完整長幀：手機">Full frames · Mobile</h3>
+      <div class="gallery">
+        <figure><img id="full-step1-m" src="../assets/img/vw-step1-m.webp" width="390" height="1212" alt="Step 1 residence, full mobile frame" loading="lazy" decoding="async"><figcaption data-zh="第 1 步 · 居住地">Step 1 · Residence</figcaption></figure>
+        <figure><img id="full-step2-m" src="../assets/img/vw-step2-m.webp" width="390" height="1200" alt="Step 2 login details, full mobile frame" loading="lazy" decoding="async"><figcaption data-zh="第 2 步 · 登入資料">Step 2 · Login details</figcaption></figure>
+        <figure><img id="full-step3-m" src="../assets/img/vw-step3-m.webp" width="390" height="1097" alt="Step 3 referral, full mobile frame" loading="lazy" decoding="async"><figcaption data-zh="第 3 步 · 推薦碼">Step 3 · Referral</figcaption></figure>
+        <figure><img id="full-step4-m" src="../assets/img/vw-step4-m.webp" width="390" height="1200" alt="Step 4 first login, full mobile frame" loading="lazy" decoding="async"><figcaption data-zh="第 4 步 · 首次登入">Step 4 · First login</figcaption></figure>
+        <figure><img id="full-step5-m" src="../assets/img/vw-step5-m.webp" width="390" height="1107" alt="Step 5 one-time code, full mobile frame" loading="lazy" decoding="async"><figcaption data-zh="第 5 步 · 驗證碼">Step 5 · One-time code</figcaption></figure>
+        <figure><img id="full-step6-m" src="../assets/img/vw-step6-m.webp" width="390" height="1902" alt="Step 6 documents, full mobile frame" loading="lazy" decoding="async"><figcaption data-zh="第 6 步 · 文件">Step 6 · Documents</figcaption></figure>
+        <figure><img id="full-outcome-m" src="../assets/img/vw-outcome-m.webp" width="390" height="1016" alt="Application outcome, full mobile frame" loading="lazy" decoding="async"><figcaption data-zh="分支 · 申請結果">Branch · Outcome</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs alt">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="結果分支與登入">Outcome and login</div>
+        <div>
+          <h2 data-zh="流程結束之後，還有結果與入口。">After the flow: the outcome, and the way back in.</h2>
+        </div>
+      </div>
+      <h3 data-zh="S-R07 申請結果">S-R07 · Application outcome</h3>
+      <p class="copy u-mt10" data-zh="申請未核准是流程結束後的結果分支。畫面只保留結果、補件方式與返回客戶入口的路徑，不顯示步驟標籤，也不放送出鈕。">The outcome screen is the branch after the flow ends. It keeps the result, how to supply more documents and the way back to the client portal, with no step label and no submit button.</p>
+      <div class="duo">
+        <figure class="screen-shot"><img src="../assets/img/vw-outcome-d.webp" srcset="../assets/img/vw-outcome-d-400.webp 400w, ../assets/img/vw-outcome-d-800.webp 800w, ../assets/img/vw-outcome-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1160" alt="Application outcome page, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="桌機 1440：申請結果。">Desktop 1440: application outcome.</figcaption></figure>
+        <figure class="screen-shot m-shot"><img src="../assets/img/vw-outcome-m.webp" width="390" height="1016" alt="Application outcome page, mobile frame" loading="lazy" decoding="async"><figcaption data-zh="手機 390：申請結果。">Mobile 390: application outcome.</figcaption></figure>
+      </div>
+      <h3 class="u-mt28" data-zh="S-L01 客戶入口登入">S-L01 · Client portal login</h3>
+      <p class="copy u-mt10" data-zh="登入頁是獨立旅程，不接在開戶六步之後。畫面把 Email、手機與 Telegram 三種登入方式放在左欄，把帳號密碼表單放在右欄，讓使用者先選方式，再輸入憑證。">Login is its own journey; it does not continue from step six. Email, phone and Telegram sign-in methods sit in the left column and the credential form in the right, so the user picks a method before entering credentials.</p>
+      <div class="duo">
+        <figure class="screen-shot"><img src="../assets/img/vw-login-d.webp" srcset="../assets/img/vw-login-d-400.webp 400w, ../assets/img/vw-login-d-800.webp 800w, ../assets/img/vw-login-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1424" alt="Client portal login page, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="桌機 1440：三種登入方式與憑證表單。">Desktop 1440: three sign-in methods and the credential form.</figcaption></figure>
+        <figure class="screen-shot m-shot"><img src="../assets/img/vw-login-m.webp" width="390" height="1364" alt="Client portal login page, mobile frame" loading="lazy" decoding="async"><figcaption data-zh="手機 390：方式與表單改為直向堆疊。">Mobile 390: methods and form stacked.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap">
+      <div class="cs-h">
+        <div class="rail mono" data-zh="決策與取捨">Decisions and trade-offs</div>
+        <div>
+          <h2 data-zh="重建的判斷，放在系統與取捨裡。">The judgement sits in the system and the trade-offs.</h2>
+        </div>
+      </div>
+      <ul class="tradeoffs">
+        <li><b data-zh="忠實重建優先於個人風格">Faithful rebuild before personal style</b><span data-zh="這批成品要證明的是大型產品的拆解與重建能力。任意改版面、換品牌色或重寫內容，無法證明我能準確接手既有產品；設計判斷放在系統整理、欄位取捨與響應式處理上。">This work has to prove I can take over an existing product accurately. Changing layouts, brand colors or content would prove nothing about that, so the judgement goes into the system work, field decisions and responsive handling.</span></li>
+        <li><b data-zh="文章只做兩個版型">Articles get two templates, not 1,324 pages</b><span data-zh="逐篇重建不會增加同等價值，還會讓進度數字失真。文章收進 TPL-01 與 TPL-02 兩個版型，盤點保留完整分母，讀者能分清哪些是成品、哪些是規格。">Rebuilding every article would add effort, not value, and would distort the progress numbers. Articles live in the TPL-01 and TPL-02 templates, the inventory keeps the full denominator, and readers can tell finished pages from specifications.</span></li>
+        <li><b data-zh="沒有服務端資料，就不編">No server data, no invented values</b><span data-zh="地區選項、驗證碼、已選檔案與維護事件都依賴真實服務。畫面呈現欄位與狀態結構即可；保持空值能讓工程與客戶看清哪些內容必須由系統提供。">Region options, verification codes, chosen files and maintenance events all depend on a real service. The screens show the field and state structure; empty values show engineering and clients exactly what the system has to supply.</span></li>
+        <li><b data-zh="手機版是重新編排，不是縮小桌機版">Mobile is re-stacked, not shrunk</b><span data-zh="390px 版本把雙欄改為直向堆疊、按鈕改為全寬，維護表格的六欄改成兩行三欄，保留閱讀順序與觸控尺寸。">At 390px the two columns stack, buttons go full width, and the six-field maintenance table becomes two rows of three, keeping the reading order and touch sizes.</span></li>
+        <li><b data-zh="註解不放在 UI 旁邊">No annotations beside the UI</b><span data-zh="Figma 成品保持乾淨，方便後續導出與檢視。問題、決策與取捨寫在案例頁，不把說明文字貼在介面旁邊充當設計。">The Figma frames stay clean for export and review. Problems, decisions and trade-offs are written here in the case study, not pasted beside the interface as if they were design.</span></li>
+        <li><b data-zh="只宣稱已完成的狀態">Only finished states are claimed</b><span data-zh="本批成品完成的是各頁 Default 態。Empty、Loading、Error 等狀態已有規格依據，但未建置的狀態不寫成已交付成果。">This batch finishes the Default state of each page. Empty, Loading and Error states have specifications behind them, but unbuilt states are not reported as delivered work.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="chap result">
+    <div class="wrap chap-grid">
+      <div class="rail mono" data-zh="結果" data-ja="結果">Result</div>
+      <div class="body"><p class="big" data-zh="這項研究用證據重建了一個 4,506 頁的網站，不靠截圖臨摹。頁面盤點以主導覽、頁尾連結與網站地圖三方交叉確認，再歸納為 16 個具固定骨架的模板家族。萃取出的系統包含 193 個 token 值與 34 個元件，11 頁 Hi-Fi 成品在桌機與手機寬度逐幀對照規格檢查。盤點數字就寫成盤點，不包裝成已完成頁面。">The study rebuilt a 4,506-page website from evidence rather than from screenshots. The page inventory was cross-checked three ways, through the main navigation, the footer links and the sitemap files, then reduced to 16 template families with fixed skeletons. The extracted system runs to 193 token values and 34 components, and 11 hi-fi pages were built and checked frame by frame against the specification at desktop and mobile widths. The inventory count is stated as an inventory, not dressed up as finished pages.</p>
+        <ul class="ledger u-mt16"><li><b>4,506</b><span data-zh="頁盤點，三方交叉確認">pages inventoried, cross-checked three ways</span></li><li><b>16</b><span data-zh="個模板家族">template families</span></li><li><b>11</b><span data-zh="頁 Hi-Fi 成品，逐幀檢查">hi-fi pages, checked frame by frame</span></li></ul>
+      </div>
+    </div>
+  </section>
+<section class="chap project-cta" aria-label="Project inquiries">
+    <div class="wrap chap-grid">
+      <span class="rail lbl" data-zh="聯絡" data-ja="連絡">Contact</span>
+      <div class="body">
+        <h2 data-zh="有類似的專案嗎？" data-ja="似たプロジェクトをお考えですか">Have a similar project?</h2>
+        <p data-zh="告訴我你的產品、想做的範圍和預計時程。我會在一個工作日內回覆是否適合承接，以及費用評估。" data-ja="作っているもの、必要な範囲、希望時期を教えてください。対応可否と費用の目安を1営業日以内に返信します。">Tell me what you are building, what needs work and when you need it. I reply within one business day with an honest assessment of fit and cost.</p>
+        <a class="btn" href="mailto:harry61033@gmail.com?subject=Project%20inquiry"><span data-zh="寄信給 Roy" data-ja="Royにメール">Email Roy</span><span class="ar" aria-hidden="true"></span></a>
+        <a class="btn ghost" href="../index.html#services"><span data-zh="查看服務與費率" data-ja="サービスと料金はこちら">See services and rates</span><span class="ar" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <a class="next-case" href="startrader.html">
+        <div>
+          <span class="mono" data-zh="下一個案例">Next case study</span>
+          <div class="next-title">STARTRADER</div>
+        </div>
+        <span class="ar" aria-hidden="true"></span>
+      </a>
+      <footer class="foot mono">
+        <span>&copy; 2026 Roy Xiong</span>
+        <span data-zh="日本 · JST">Based in Japan · JST</span><span class="jst-clock" aria-hidden="true"></span>
+        <a href="../index.html#work" data-zh="返回作品列表">All work</a>
+      </footer>
+    </div>
+  </section>
+</main>
+</body>
+</html>
