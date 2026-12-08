@@ -22,7 +22,7 @@
 <link rel="preload" href="fonts/AlbertSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script src="js/boot.js"></script>
-<script src="js/lenis.min.js" defer></script><script src="js/main.js" defer></script><script src="js/fx.js" defer></script>
+<script src="js/lenis.min.js" defer></script><script src="js/main.js" defer></script><script src="js/hero-fluid.js" defer></script><script src="js/fx.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-zh="跳到主要內容" data-ja="コンテンツへスキップ">Skip to content</a>
@@ -52,9 +52,10 @@
 
 <main id="main" tabindex="-1">
   <section class="hero" aria-labelledby="h1">
+    <canvas class="hero-fluid" id="hero-fluid" aria-hidden="true"></canvas>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="hero-name lbl">Roy Xiong</p>
+        <p class="hero-name lbl" data-zh="金融科技 · SaaS · 設計系統" data-ja="フィンテック · SaaS · デザインシステム">Fintech · SaaS · Design systems</p>
         <h1 class="hero-h display" id="h1" data-zh="產品設計師" data-ja="プロダクトデザイナー">Product Designer</h1>
         <p class="lead" data-zh="我協助金融科技與 SaaS 團隊把產品做得更清楚：行動與網頁介面、能跨語言運作的設計系統，以及找出使用者卡點的 UX 審查。十年實務經驗，橫跨台灣、愛爾蘭與日本。" data-ja="フィンテックとSaaSのチームがプロダクトをより明確に届けられるよう支援します。モバイルとWebのインターフェース、言語をまたいで使えるデザインシステム、ユーザーのつまずきを見つけるUX監査です。台湾、アイルランド、日本で約10年の実務経験があります。">I help fintech and SaaS teams ship clearer products: mobile and web interfaces, design systems that hold up across languages, and UX audits that find where users get stuck. Ten years of practice across Taiwan, Ireland and Japan.</p>
         <p class="hero-status" data-zh="人在日本，JST 時區，以遠距方式與不同時區的團隊合作。目前接受新專案預約。" data-ja="日本在住、JSTで働き、異なるタイムゾーンのチームとリモートで協業しています。新規プロジェクトの相談を受け付けています。">Based in Japan on JST, working remotely with teams across time zones. Currently booking new projects.</p>
@@ -70,10 +71,11 @@
           <img src="assets/img/st-watch.webp" srcset="assets/img/st-watch-400.webp 400w, assets/img/st-watch-800.webp 800w, assets/img/st-watch.webp 1016w" sizes="(max-width: 980px) 62vw, 330px" width="1016" height="2236" alt="STARTRADER watchlist screen with equity and margin level" data-zh-alt="STARTRADER 自選清單，含淨值與保證金水位" loading="lazy" decoding="async">
         </figure>
         <div class="hero-ctl" role="group" aria-label="Hero screen" data-zh-label="主視覺畫面" data-ja-label="ヒーロー画面">
-          <button type="button" class="ctab" data-slide="0" aria-pressed="true" data-zh="圖表 · 暗色" data-ja="チャート · ダーク">Chart · Dark</button>
-          <button type="button" class="ctab" data-slide="1" aria-pressed="false" data-zh="圖表 · 亮色" data-ja="チャート · ライト">Chart · Light</button>
-          <button type="button" class="ctab" data-slide="2" aria-pressed="false" data-zh="自選清單" data-ja="ウォッチリスト">Watchlist</button>
+          <button type="button" class="ctab" data-slide="0" aria-pressed="true" data-zh="暗色" data-ja="ダーク">Dark</button>
+          <button type="button" class="ctab" data-slide="1" aria-pressed="false" data-zh="亮色" data-ja="ライト">Light</button>
+          <button type="button" class="ctab" data-slide="2" aria-pressed="false" data-zh="自選清單" data-ja="リスト">Watchlist</button>
         </div>
+        <div class="hero-pause-row"><button type="button" class="ctab" id="hero-pause" aria-pressed="false" data-zh="暫停動態" data-ja="動きを止める">Pause motion</button></div>
       </div>
     </div>
     <p class="wrap lbl hero-cap" data-zh="STARTRADER · 2024 · 44 個明暗變數 · 13 種語言" data-ja="STARTRADER · 2024 · ライトとダークの44変数 · 13言語">STARTRADER · 2024 · 44 light and dark variables · 13 languages</p>
@@ -93,7 +95,7 @@
         <p class="lbl" data-zh="近期金融科技作品，2023 至 2026" data-ja="2023年から2026年のフィンテック実績">Recent fintech work, 2023 to 2026</p>
       </header>
       <div class="work-split">
-        <ol class="work-list">
+        <ol class="work-list" role="list">
 <li>
             <a class="work-row" href="work/moneta.html" data-i="0">
               <span class="w-year lbl">2025–26</span>
@@ -118,7 +120,7 @@
               <span class="w-name">DaEX</span>
               <span class="w-scope" data-zh="受眾智能儀表板重新設計" data-ja="オーディエンスインテリジェンスのリデザイン">Audience intelligence dashboard, redesigned</span>
               <span class="w-out" data-zh="七個功能流程，淺色與深色共二十八幀成品" data-ja="ライトとダークで完成した7フロー、28画面">Seven product flows finished in light and dark, twenty-eight frames</span>
-              <img class="w-img" src="assets/img/dx-f1-light.webp" srcset="assets/img/dx-f1-light-400.webp 400w, assets/img/dx-f1-light-800.webp 800w, assets/img/dx-f1-light.webp 1440w" sizes="(max-width: 560px) 90vw, 560px" width="1440" height="900" alt="DaEX audience overview dashboard, light version" data-zh-alt="DaEX 受眾總覽儀表板，淺色版" loading="lazy" decoding="async">
+              <img class="w-img wide" src="assets/img/dx-f1-light.webp" srcset="assets/img/dx-f1-light-400.webp 400w, assets/img/dx-f1-light-800.webp 800w, assets/img/dx-f1-light.webp 1440w" sizes="(max-width: 560px) 90vw, 560px" width="1440" height="900" alt="DaEX audience overview dashboard, light version" data-zh-alt="DaEX 受眾總覽儀表板，淺色版" loading="lazy" decoding="async">
             </a>
           </li>
 <li>
@@ -143,7 +145,7 @@
         <div class="work-slot" id="work-slot" data-active="0" aria-hidden="true">
           <img src="assets/img/moneta-home.webp" srcset="assets/img/moneta-home-400.webp 400w, assets/img/moneta-home.webp 750w" sizes="420px" width="750" height="1624" alt="Moneta Markets markets screen with watchlist and account summary" data-zh-alt="Moneta Markets 行情畫面，含自選與帳戶摘要" loading="lazy" decoding="async">
           <img src="assets/img/vg-instrument.webp" srcset="assets/img/vg-instrument-400.webp 400w, assets/img/vg-instrument.webp 750w" sizes="420px" width="750" height="1624" alt="Vantage instrument detail screen with price chart" data-zh-alt="Vantage 商品詳情與走勢圖" loading="lazy" decoding="async">
-          <img src="assets/img/dx-f1-light.webp" srcset="assets/img/dx-f1-light-400.webp 400w, assets/img/dx-f1-light-800.webp 800w, assets/img/dx-f1-light.webp 1440w" sizes="420px" width="1440" height="900" alt="DaEX audience overview dashboard, light version" data-zh-alt="DaEX 受眾總覽儀表板，淺色版" loading="lazy" decoding="async">
+          <img class="wide" src="assets/img/dx-f1-light.webp" srcset="assets/img/dx-f1-light-400.webp 400w, assets/img/dx-f1-light-800.webp 800w, assets/img/dx-f1-light.webp 1440w" sizes="420px" width="1440" height="900" alt="DaEX audience overview dashboard, light version" data-zh-alt="DaEX 受眾總覽儀表板，淺色版" loading="lazy" decoding="async">
           <img src="assets/img/vt-orders-dark.webp" srcset="assets/img/vt-orders-dark-400.webp 400w, assets/img/vt-orders-dark.webp 750w" sizes="420px" width="750" height="1624" alt="VT Markets orders screen in dark mode" data-zh-alt="VT Markets 訂單畫面，暗色模式" loading="lazy" decoding="async">
           <img src="assets/img/st-chart-dark.webp" srcset="assets/img/st-chart-dark-400.webp 400w, assets/img/st-chart-dark-800.webp 800w, assets/img/st-chart-dark.webp 1016w" sizes="(max-width: 980px) 62vw, 330px" width="1016" height="2236" alt="STARTRADER DJ30 chart screen in dark mode" data-zh-alt="STARTRADER DJ30 圖表，暗色模式" loading="lazy" decoding="async">
         </div>
@@ -153,21 +155,42 @@
   <section class="sec" id="services" aria-labelledby="services-h" data-sig="services">
     <div class="wrap">
       <header class="sec-h"><h2 id="services-h" class="display" data-zh="服務" data-ja="サービス">Services</h2></header>
-      <ul class="svc">
+      <ul class="svc" role="list">
         <li><h3 data-zh="金融科技與 SaaS 產品介面" data-ja="フィンテックとSaaSのプロダクトUI">Fintech and SaaS product UI</h3><p data-zh="讓資訊密集的畫面與關鍵操作更好讀。" data-ja="情報密度の高い画面と重要な操作を読みやすくします。">Make data-heavy screens and key actions easier to read.</p><div class="svc-detail"><p data-zh="使用者流程、線框、完整畫面與開發規格。" data-ja="ユーザーフロー、ワイヤーフレーム、完成画面、開発仕様。">User flows, wireframes, polished screens and developer-ready specs.</p><p data-zh="適合正在開發產品或調整核心流程的團隊。" data-ja="プロダクトを開発中、または中核フローを改善するチーム向けです。">For product teams building a platform or revising a core workflow.</p></div></li>
         <li><h3 data-zh="設計系統" data-ja="デザインシステム">Design systems</h3><p data-zh="把不一致的元件、模式和命名整理到同一套系統。" data-ja="不整合なコンポーネント、モード、命名を1つのシステムにまとめます。">Bring inconsistent components, modes and naming into one system.</p><div class="svc-detail"><p data-zh="新建或整理既有的 Figma 元件、變數與使用規則。" data-ja="新規または既存のFigmaコンポーネント、変数、利用ルール。">Figma components, variables and usage rules for a new or existing library.</p><p data-zh="適合需要跨畫面或跨平台維護產品的團隊。" data-ja="画面やプラットフォームをまたいでプロダクトを保守するチーム向けです。">For teams maintaining a product across screens or platforms.</p></div></li>
         <li><h3 data-zh="行動與網頁介面" data-ja="モバイルとWebのインターフェース">Mobile and web interfaces</h3><p data-zh="讓重要任務在不同尺寸與語言下都清楚。" data-ja="重要なタスクを画面サイズや言語が変わっても明確に保ちます。">Keep important tasks clear across screen sizes and languages.</p><div class="svc-detail"><p data-zh="App 與網頁畫面、互動流程及交付規格。" data-ja="アプリとWebの画面、インタラクションフロー、引き渡し仕様。">App and web screens, interaction flows and handoff specs.</p><p data-zh="適合準備把既有產品延伸到其他裝置或市場的團隊。" data-ja="既存プロダクトを別のデバイスや市場へ広げるチーム向けです。">For teams extending an existing product to another device or market.</p></div></li>
         <li><h3 data-zh="UX 審查與改版" data-ja="UX監査とリデザイン">UX audit and redesign</h3><p data-zh="先找出使用者在哪裡卡住，再決定改版範圍。" data-ja="ユーザーがどこで迷うかを見つけ、リデザインの範囲を決めます。">Find where users get stuck before committing to a redesign.</p><div class="svc-detail"><p data-zh="依優先順序整理審查發現，再改版議定的流程和畫面。" data-ja="優先順位付きの監査結果をまとめ、合意したフローと画面を改善します。">Prioritized findings, followed by redesign of the agreed flows and screens.</p><p data-zh="適合已有產品、想找出改善起點的團隊。" data-ja="既存プロダクトの改善起点が必要なチーム向けです。">For teams that need a clear starting point for an existing product.</p></div></li>
-        <li><h3 data-zh="一小時 UX 審查" data-ja="1時間UXレビュー">One-hour UX review</h3><p data-zh="固定價格的一小時審查，先從一個流程開始合作。" data-ja="固定価格の1時間レビューで、1つのフローから始める入口です。">A fixed-price one-hour review, the entry point for working together on one flow.</p><div class="svc-detail"><p data-zh="我走完一個指定流程，交付書面整理：主要問題依優先順序排列，並附上修正方向。費用 US$25，含書面整理。" data-ja="指定のフローを1時間で確認し、優先順位付きの主要な課題と修正の方向性を文書で納品します。料金はUS$25で、文書まとめを含みます。">I walk one named flow in one hour and deliver a written summary: the main issues in priority order, with the direction for fixing each. US$25, written summary included.</p><p data-zh="適合想先小規模試合作、再決定完整專案的團隊。" data-ja="本格的なプロジェクトの前に、小さく試したいチーム向けです。">For teams that want a small, paid first step before a full project.</p></div></li>
+        <li class="svc-featured">
+          <div class="feat-main">
+            <h3 data-zh="一小時 UX 審查" data-ja="1時間UXレビュー">One-hour UX review</h3>
+            <p data-zh="固定價格的一小時審查，先從一個流程開始合作。適合想先小規模試合作、再決定完整專案的團隊。" data-ja="固定価格の1時間レビューで、1つのフローから始める入口です。本格的なプロジェクトの前に、小さく試したいチーム向けです。">A fixed-price one-hour review, the entry point for working together on one flow. For teams that want a small, paid first step before a full project.</p>
+            <a class="tlink" href="#contact" data-zh="預約一小時審查" data-ja="1時間レビューを予約">Book the one-hour review</a>
+          </div>
+          <div class="feat-side">
+            <p class="svc-price"><b>US$25</b><span data-zh="固定價格，含書面整理" data-ja="固定価格、文書まとめ込み">Fixed price, written summary included</span></p>
+            <ul class="feat-list" role="list">
+              <li data-zh="走完一個指定流程" data-ja="指定のフローを最後まで確認">One named flow, walked end to end</li>
+              <li data-zh="主要問題依優先順序排列" data-ja="主要な課題を優先順位付きで整理">The main issues, in priority order</li>
+              <li data-zh="每個問題附上修正方向" data-ja="各課題に修正の方向性を提示">A fix direction for each issue</li>
+            </ul>
+          </div>
+        </li>
       </ul>
-      <p data-zh="目前不接純標誌或純品牌識別案。" data-ja="ロゴのみ、またはブランドアイデンティティのみの案件は受けていません。">I do not take on logo-only or brand-identity-only projects.</p>
+      <p class="svc-note" data-zh="目前不接純標誌或純品牌識別案。" data-ja="ロゴのみ、またはブランドアイデンティティのみの案件は受けていません。">I do not take on logo-only or brand-identity-only projects.</p>
     </div>
   </section>
 
   <section class="sec" id="rates" aria-labelledby="rates-h" data-sig="rates">
     <div class="wrap">
       <header class="sec-h"><h2 id="rates-h" class="display" data-zh="費率" data-ja="料金">Rates</h2></header>
-      <div class="rates-copy"><h3 data-zh="時薪 15–25 美元起" data-ja="時給US$15–25から">US$15–25 per hour to start</h3><p data-zh="新專案時薪 15–25 美元起，實際費率依專案複雜度和時程議定，開工前以書面確認。範圍明確的案子，也可以在簡短討論後按專案報價。" data-ja="新規プロジェクトは時給US$15–25から。最終料金は複雑さとスケジュールに応じて決め、開始前に書面で確認します。範囲が明確な案件は、短い確認の後に固定価格でも見積もれます。">New projects start at US$15–25 per hour. The final rate depends on complexity and timeline, and I confirm it in writing before starting. For a clearly defined scope, I can quote a fixed project price after a short scoping discussion.</p></div>
+      <div class="rates-panel">
+        <div class="rates-price"><h3><b>US$15–25</b><span data-zh="時薪起，新專案適用" data-ja="時給から、新規プロジェクト対象">Per hour to start, for new projects</span></h3><p class="rates-start"><a class="tlink" href="#services" data-zh="先從一小時審查開始，US$25" data-ja="まずは1時間レビューから、US$25">Start smaller: the one-hour review, US$25</a></p></div>
+        <ul class="rates-terms" role="list">
+          <li data-zh="實際費率依專案複雜度和時程議定。" data-ja="最終料金は複雑さとスケジュールに応じて決めます。"><b>Final rate by scope.</b> The rate depends on complexity and timeline.</li>
+          <li data-zh="開工前以書面確認費率與範圍。" data-ja="開始前に料金と範囲を書面で確認します。"><b>Confirmed in writing.</b> Rate and scope are confirmed in writing before starting.</li>
+          <li data-zh="範圍明確的案子，也可以在簡短討論後按專案報價。" data-ja="範囲が明確な案件は、短い確認の後に固定価格でも見積もれます。"><b>Fixed quotes available.</b> For a clearly defined scope, I can quote a fixed project price after a short scoping discussion.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -177,7 +200,7 @@
         <h2 id="pr-h" class="display" data-zh="合作方式" data-ja="プロジェクトの進め方">How a project runs</h2>
         <p class="lbl" data-zh="遠距、非同步，需要時開會" data-ja="リモートと非同期、必要に応じて通話">Remote and async, with calls when needed</p>
       </header>
-      <ol class="steps">
+      <ol class="steps" role="list">
         <li><h3 data-zh="先談清楚" data-ja="最初に話し合う">Talk it through</h3><p data-zh="先談產品、目標與限制，再以書面確認交付內容、時程與修改次數。" data-ja="プロダクト、目的、制約を話し合い、納品物、スケジュール、修正回数を書面で合意します。">We talk through the product, the goal and the constraints, then agree on the deliverables, timeline and revision rounds in writing.</p></li>
         <li><h3 data-zh="審視現況" data-ja="現状を確認する">Review the current state</h3><p data-zh="我走完現有流程，標出使用者卡住的位置與最值得先修的問題。" data-ja="既存のフローを確認し、ユーザーがつまずく箇所と優先すべき課題を示します。">I walk the current flows and mark where users get stuck and what is worth fixing first.</p></li>
         <li><h3 data-zh="設計與交付" data-ja="設計して引き渡す">Design and deliver</h3><p data-zh="在 Figma 完成設計，交付整理過的檔案、元件規格和實作說明。" data-ja="Figmaでデザインを完成させ、整理済みのファイル、コンポーネント仕様、実装メモを納品します。">The design is finished in Figma; you receive organized files, component specs and implementation notes.</p></li>
@@ -217,7 +240,7 @@
 <section class="sec sec-secondary" id="graphic" aria-labelledby="graphic-h" data-sig="graphic">
     <div class="wrap">
       <header class="sec-h"><h2 id="graphic-h" class="display" data-zh="平面與包裝概念作品" data-ja="グラフィックとパッケージのスタディ">Graphic &amp; packaging studies</h2></header>
-      <ul class="graphic-index">
+      <ul class="graphic-index" role="list">
         <li><a class="tlink" href="work/graphic.html#wickgard">Wickgard</a><p data-zh="包裝設計，做到量產規格" data-ja="パッケージデザイン、生産仕様まで">Packaging design, to production specification</p></li>
         <li><a class="tlink" href="work/graphic.html#journal-posters" data-zh="刊物與海報" data-ja="刊行物とポスター">Journal and poster design</a><p data-zh="概念作品" data-ja="コンセプトスタディ">Concept studies</p></li>
         <li><a class="tlink" href="work/graphic.html#freight-booking" data-zh="貨運網站與訂艙" data-ja="貨物Webサイトと予約">Freight website and booking</a><p data-zh="華美航運任職期間交付，2017–2018" data-ja="Huamei Shipping在籍時に納品、2017–2018">Delivered at Huamei Shipping, 2017–2018</p></li>
@@ -233,13 +256,14 @@
         <p data-zh="告訴我你的產品、想做的範圍和預計時程。我會在一個工作日內回覆是否適合承接，以及費用評估。" data-ja="作っているもの、必要な範囲、希望時期を教えてください。対応可否と費用の目安を1営業日以内に返信します。">Tell me what you are building, what needs work and when you need it. I reply within one business day with an honest assessment of fit and cost.</p>
         <a class="tlink" href="https://www.linkedin.com/in/royxiong/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
-      <footer class="foot lbl">
-        <span>&copy; 2026 Roy Xiong</span>
-        <span data-zh="日本 · JST" data-ja="日本 · JST">Based in Japan · JST</span><span class="jst-clock" aria-hidden="true"></span>
-        <a href="#work" data-zh="作品集 · 金融科技與 SaaS 介面" data-ja="ポートフォリオ · プロダクトデザイナー">Portfolio · Product Designer</a>
-      </footer>
     </div>
   </section>
 </main>
+<footer class="wrap foot lbl">
+        <span>&copy; 2026 Roy Xiong</span>
+        <span><span data-zh="日本 · JST" data-ja="日本 · JST">Based in Japan · JST</span><span class="jst-clock" aria-hidden="true"></span></span>
+        <a href="#work" data-zh="作品集 · 金融科技與 SaaS 介面" data-ja="ポートフォリオ · プロダクトデザイナー">Portfolio · Product Designer</a>
+      </footer>
+
 </body>
 </html>

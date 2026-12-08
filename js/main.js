@@ -41,6 +41,11 @@
     const te = $('meta[name="title-en"]');
     const tm = $('meta[name="title-' + lang + '"]');
     if (te) d.title = tm ? tm.content : te.content;
+    $$('[data-ja-only]').forEach((el) => { el.hidden = lang !== 'ja'; });
+    $$('[data-zh],[data-ja]').forEach((el) => {
+      if (lang === 'ja' && !el.dataset.ja) el.setAttribute('lang', 'en');
+      else el.removeAttribute('lang');
+    });
     $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     if (typeof syncMenuLabel === 'function') syncMenuLabel();
     d.dispatchEvent(new CustomEvent('langchange'));   // fx.js re-splits the display titles
@@ -162,7 +167,7 @@
 
 /* Lightbox for case screens: click any screen to view it full size */
 (function () {
-  var shots = Array.prototype.slice.call(document.querySelectorAll('.screen-shot img, .gallery img, .journey img'));
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.screen-shot img, .gallery img, .journey img, .detail-shot img, .graphic-figure img'));
   if (!shots.length) return;
   var lb = document.createElement('div');
   lb.className = 'lb';
@@ -203,6 +208,11 @@
   }
   var closeButton = lb.querySelector('.lb-x');
   var previousButton = lb.querySelector('.lb-p');
+  if (shots.length < 2) {
+    lb.querySelector('.lb-p').hidden = true;
+    lb.querySelector('.lb-n').hidden = true;
+    count.hidden = true;
+  }
   var nextButton = lb.querySelector('.lb-n');
   var controls = [closeButton, previousButton, nextButton];
   var opener = null;
@@ -243,6 +253,8 @@
   shots.forEach(function (s, i) {
     s.setAttribute('tabindex', '0');
     s.setAttribute('role', 'button');
+    var nameTrigger = function () { var lang = document.documentElement.lang; var pre = lang === 'ja' ? '拡大表示：' : lang === 'zh-Hant' ? '放大檢視：' : 'View larger: '; s.setAttribute('aria-label', pre + (s.getAttribute('alt') || '')); };
+    nameTrigger(); document.addEventListener('langchange', nameTrigger);
     if (!s.alt) s.setAttribute('aria-label', captionFor(s) || (document.documentElement.lang === 'ja' ? '画面を拡大' : document.documentElement.lang === 'zh-Hant' ? '放大畫面' : 'View screen'));
     s.addEventListener('click', function () { open(i, s); });
     s.addEventListener('keydown', function (e) {

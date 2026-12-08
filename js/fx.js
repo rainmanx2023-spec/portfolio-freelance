@@ -46,7 +46,7 @@
   };
   const lenisWake = () => { if (lenis && !lenisRaf && !d.hidden) { lenisIdle = performance.now(); lenisRaf = requestAnimationFrame(lenisTick); } };
   if (window.Lenis && fine && wide && !isStatic) {
-    lenis = new Lenis({ duration: 1.1, easing: (t) => 1 - Math.pow(1 - t, 4), anchors: true });
+    lenis = new Lenis({ duration: 0.8, easing: (t) => 1 - Math.pow(1 - t, 4), anchors: true });
     ['wheel', 'touchstart', 'pointerdown', 'keydown', 'scroll', 'resize', 'hashchange'].forEach((ev) => addEventListener(ev, lenisWake, { passive: true }));
     d.addEventListener('visibilitychange', () => { if (d.hidden) { cancelAnimationFrame(lenisRaf); lenisRaf = 0; } else lenisWake(); });
     addEventListener('pagehide', () => { cancelAnimationFrame(lenisRaf); lenisRaf = 0; lenis.destroy(); lenis = null; });
@@ -130,6 +130,15 @@
     shots.forEach((f) => { f.dataset.total = String(shots.length).padStart(2, '0'); });
   });
 
+  /* ---------- duo scroll frames: fade cue releases at scroll end ---------- */
+  $$('.m-scroll').forEach((sc) => {
+    const fr = sc.closest('.m-frame'); if (!fr) return;
+    const sync = () => fr.classList.toggle('at-end', sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4);
+    const nameIt = () => { const cap = sc.closest('figure') && sc.closest('figure').querySelector('figcaption'); if (cap) sc.setAttribute('aria-label', cap.textContent.trim()); };
+    nameIt(); d.addEventListener('langchange', nameIt);
+    sc.addEventListener('scroll', sync, { passive: true }); sync();
+  });
+
   /* ---------- hero: one complete screen at a time, switched by buttons ---------- */
   const stage = $('#hero-stage');
   if (stage) {
@@ -139,16 +148,19 @@
       let cur = 0, timer = 0, touched = false;
       const show = (i) => {
         cur = (i + slides.length) % slides.length;
-        slides.forEach((s, j) => s.classList.toggle('on', j === cur));
+        slides.forEach((s, j) => { s.classList.toggle('on', j === cur); s.setAttribute('aria-hidden', String(j !== cur)); });
         btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === cur)));
       };
       const stop = () => { if (timer) { clearInterval(timer); timer = 0; } };
+      let userPaused = false;
       const play = () => {
         stop();
-        if (touched || reduce || isStatic || halted || d.hidden) return;
+        if (touched || reduce || isStatic || halted || userPaused || d.hidden || stage.matches(':focus-within')) return;
         timer = setInterval(() => { if (halted) { stop(); return; } show(cur + 1); }, 6000);
       };
       btns.forEach((b, j) => b.addEventListener('click', () => { touched = true; stop(); show(j); }));
+      const pauseBtn = $('#hero-pause');
+      if (pauseBtn) pauseBtn.addEventListener('click', () => { userPaused = !userPaused; pauseBtn.setAttribute('aria-pressed', String(userPaused)); d.dispatchEvent(new CustomEvent('heropause', { detail: userPaused })); if (userPaused) stop(); else play(); });
       stage.addEventListener('pointerenter', stop);
       stage.addEventListener('pointerleave', play);
       stage.addEventListener('focusin', stop);

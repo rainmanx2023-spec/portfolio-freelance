@@ -49,7 +49,9 @@
     if (!btns.length || !img) return;
     let cur = 0;
     let device = 'd';
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let reduce = mqReduce.matches;
+    mqReduce.addEventListener('change', (e) => { reduce = e.matches; });
 
     const render = () => {
       const b = btns[cur];
@@ -66,7 +68,9 @@
         if (reduce) { img.src = src; }
         else {
           img.classList.add('fading');
-          setTimeout(() => { img.src = src; img.classList.remove('fading'); }, 200);
+          const swap = () => { img.src = src; img.classList.remove('fading'); };
+          const to = setTimeout(swap, 160);
+          img.addEventListener('transitionend', function h() { clearTimeout(to); img.removeEventListener('transitionend', h); swap(); });
         }
       }
       img.alt = alt || '';
@@ -85,8 +89,8 @@
         else if (e.key === 'End') j = btns.length - 1;
         if (j !== null) { e.preventDefault(); cur = j; render(); btns[j].focus(); }
       });
-      // warm the cache so switching steps does not flash an empty stage
-      [b.dataset.imgD, b.dataset.imgM].forEach((s) => { if (s) { const im = new Image(); im.src = s; } });
+      // preload only the current device image, and only once the stepper nears the viewport
+      b.dataset.preload = '1';
     });
     devBtns.forEach((t) => t.addEventListener('click', () => { device = t.dataset.device; render(); }));
     if (fullBtn) fullBtn.addEventListener('click', () => {
@@ -94,6 +98,11 @@
       if (target) target.click();   // opens the shared image viewer from main.js
     });
     d.addEventListener('langchange', render);
+    const warm = () => { btns.forEach((b) => { const s = device === 'd' ? b.dataset.imgD : b.dataset.imgM; if (s) { const im = new Image(); im.src = s; } }); };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { warm(); io.disconnect(); } }, { rootMargin: '400px' });
+      io.observe(root);
+    } else { warm(); }
     render();
   });
 
