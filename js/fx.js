@@ -17,15 +17,10 @@
   if (isStatic) root.classList.add('static');
   if (isStatic) $$('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });   // full-page captures need every image
   // if motion gets switched off while the page is open, every loop checks this flag and winds down (no reload, nothing is lost)
-  // halt is a latch: once tripped, this IIFE's motion stays off until reload (same end-states as load-time reduced motion).
-  // Loops register their wind-down in onHalt so a flip mirrors the load-time RM disposition exactly.
   let halted = false, slowClock = null;
-  const onHalt = [];
   const halt = () => {
-    if (halted) return;
     halted = true; if (slowClock) slowClock(); root.classList.add('static'); root.classList.remove('cur', 'cur-on', 'cur-big', 'smooth-on');
     if (lenis) { cancelAnimationFrame(lenisRaf); lenisRaf = 0; lenis.destroy(); lenis = null; }
-    onHalt.forEach((f) => f());
   };
   mqReduce.addEventListener('change', () => { if (mqReduce.matches) halt(); });
   mqFine.addEventListener('change', () => { if (!mqFine.matches) halt(); });
@@ -44,7 +39,6 @@
   /* ---------- smooth scroll: Lenis 1.3.4 (MIT, vendored, read through: no network, eval or storage calls) ---------- */
   let lenis = null, lenisRaf = 0, lenisIdle = 0;
   const lenisTick = (t) => {
-    if (!lenis) { lenisRaf = 0; return; }
     lenis.raf(t);
     if (lenis.isScrolling) lenisIdle = t;
     if (halted || d.hidden || t - lenisIdle > 600) { lenisRaf = 0; return; }
@@ -55,7 +49,7 @@
     lenis = new Lenis({ duration: 0.8, easing: (t) => 1 - Math.pow(1 - t, 4), anchors: true });
     ['wheel', 'touchstart', 'pointerdown', 'keydown', 'scroll', 'resize', 'hashchange'].forEach((ev) => addEventListener(ev, lenisWake, { passive: true }));
     d.addEventListener('visibilitychange', () => { if (d.hidden) { cancelAnimationFrame(lenisRaf); lenisRaf = 0; } else lenisWake(); });
-    addEventListener('pagehide', () => { cancelAnimationFrame(lenisRaf); lenisRaf = 0; if (lenis) { lenis.destroy(); lenis = null; } });
+    addEventListener('pagehide', () => { cancelAnimationFrame(lenisRaf); lenisRaf = 0; lenis.destroy(); lenis = null; });
     d.addEventListener('menu-toggle', (e) => { if (lenis) { if (e.detail && e.detail.open) lenis.stop(); else lenis.start(); } });
     root.classList.add('smooth-on');
     lenisWake();
@@ -101,7 +95,7 @@
   if (slot && fine && wide) {
     const rows = $$('a.work-row');
     rows.forEach((row, i) => {
-      const on = () => { if (halted) return; slot.dataset.active = row.dataset.i || String(i); };
+      const on = () => { slot.dataset.active = row.dataset.i || String(i); };
       row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); });
       row.addEventListener('focus', on);
     });
@@ -113,7 +107,6 @@
   else {
     const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('seen'); so.unobserve(e.target); } }), { rootMargin: '0px 0px -18% 0px' });
     sigs.forEach((s) => so.observe(s));
-    onHalt.push(() => { so.disconnect(); sigs.forEach((s) => s.classList.add('seen')); });
   }
 
   /* ---------- masked reveals on the way down: each block opens once, 600ms ---------- */
@@ -129,7 +122,6 @@
       el.style.setProperty('--k', String(Array.from(el.parentElement.children).indexOf(el) % 4));
       el.classList.add('mk'); io.observe(el);
     });
-    onHalt.push(() => { io.disconnect(); blocks.forEach((el) => el.classList.remove('mk', 'in')); });
   }
 
   /* ---------- case pages: a running total for the single-screen numbers ---------- */
@@ -160,7 +152,6 @@
         btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === cur)));
       };
       const stop = () => { if (timer) { clearInterval(timer); timer = 0; } };
-      onHalt.push(stop);
       let userPaused = false;
       const play = () => {
         stop();
@@ -184,21 +175,16 @@
 (() => {
   'use strict';
   const d = document;
-  const mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const mqFine = matchMedia('(hover: hover) and (pointer: fine)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const isStatic = d.documentElement.classList.contains('static');
-  // hero drift: transform-only, stops when scroll stops, off for reduced-motion/touch/narrow.
-  // The preference is live: flipping reduced-motion on mid-session stops the loop and clears the
-  // inline transform; flipping it back resumes from the current scroll position (the drift is a
-  // pure function of scrollY, so resuming needs no state). ?static capture mode never drifts.
+  // hero drift: transform-only, stops when scroll stops, off for reduced-motion/touch/narrow
   const stage = d.querySelector('#hero-stage .hero-screen, #hero-stage');
-  if (stage && !isStatic) {
+  if (stage && !reduce && !isStatic && fine && innerWidth > 1024) {
     let raf = 0, lastY = -1;
-    const off = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } lastY = -1; stage.style.transform = ''; };
     const tick = () => {
       raf = 0;
       if (d.hidden) return;
-      if (mqReduce.matches || !mqFine.matches || innerWidth <= 1024) { off(); return; }
       const y = scrollY;
       if (y === lastY) return;
       lastY = y;
@@ -206,14 +192,10 @@
       stage.style.transform = 'translateY(' + (-12 * p).toFixed(2) + 'px)';
       raf = requestAnimationFrame(tick);
     };
-    const wake = () => { if (mqReduce.matches || !mqFine.matches || innerWidth <= 1024) return; if (!raf && !d.hidden) raf = requestAnimationFrame(tick); };
-    const apply = () => { if (mqReduce.matches || !mqFine.matches || innerWidth <= 1024) off(); else wake(); };
+    const wake = () => { if (!raf && !d.hidden) raf = requestAnimationFrame(tick); };
     addEventListener('scroll', wake, { passive: true });
-    addEventListener('resize', apply, { passive: true });
-    d.addEventListener('visibilitychange', () => { if (!d.hidden) apply(); });
-    mqReduce.addEventListener('change', apply);
-    mqFine.addEventListener('change', apply);
-    apply();
+    d.addEventListener('visibilitychange', () => { if (!d.hidden) wake(); });
+    wake();
   }
   // JST clock in footer
   const clocks = d.querySelectorAll('.jst-clock');

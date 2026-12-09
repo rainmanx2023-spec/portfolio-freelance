@@ -21,14 +21,13 @@
 <link rel="preload" href="fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/AlbertSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/glass.css">
 <script src="js/boot.js"></script>
-<script src="js/lenis.min.js" defer></script><script src="js/main.js" defer></script><script src="js/hero-fluid.js" defer></script><script src="js/fx.js" defer></script><script src="js/liquid-glass.js" defer></script><script src="js/glass-init.js" defer></script>
+<script src="js/lenis.min.js" defer></script><script src="js/main.js" defer></script><script src="js/hero-fluid.js" defer></script><script src="js/fx.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-zh="跳到主要內容" data-ja="コンテンツへスキップ">Skip to content</a>
 
-<header class="hdr" id="hdr" data-glass="nav">
+<header class="hdr" id="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="index.html" aria-label="Roy Xiong, home" data-zh-label="Roy Xiong，首頁" data-ja-label="Roy Xiong、ホーム">Roy Xiong</a>
     <nav class="nav lbl" aria-label="Primary navigation" data-zh-label="主要導覽" data-ja-label="主要ナビゲーション">
@@ -45,7 +44,7 @@
   </div>
 </header>
 
-<nav class="thumb lbl" data-glass="nav" aria-label="Quick navigation" data-zh-label="快速導覽" data-ja-label="クイックナビゲーション">
+<nav class="thumb lbl" aria-label="Quick navigation" data-zh-label="快速導覽" data-ja-label="クイックナビゲーション">
   <a href="#work" data-zh="作品" data-ja="ケーススタディ">Work</a>
   <a href="#services" data-zh="服務" data-ja="サービス">Services</a>
   <a href="#contact" data-zh="聯絡" data-ja="連絡">Contact</a>
@@ -59,9 +58,9 @@
         <h1 class="hero-h display" id="h1" data-zh="AI 加速 UX 稽核與設計系統自動化" data-ja="AI活用UX監査とデザインシステム自動化">AI-Accelerated UX Audits and Design-System Automation</h1>
         <p class="lead" data-zh="以 Figma 進行金融科技產品介面設計，每次交付都包含多代理設計審查、自動化設計稽核，以及無障礙與對比度自動驗證。費用以每小時 US$15 至 25 為起點。" data-ja="Figmaによるフィンテックプロダクトのインターフェースデザインに、複数AIエージェントによるデザインレビュー、自動デザイン監査、アクセシビリティとコントラストの自動検証を組み合わせます。料金は時給US$15から25を起点とします。">Fintech product interface design in Figma, with multi-agent design review, automated design audits, and accessibility and contrast verification on every delivery. Rates start at US$15 to 25 per hour.</p>
         <p class="hero-status" data-zh="現居日本神奈川縣川崎市，以遠距方式與不同時區的團隊合作。每週可投入 15 至 20 小時接案工作，目前接受新專案預約。" data-ja="神奈川県川崎市在住で、異なるタイムゾーンのチームとリモートで協業しています。フリーランス業務は週15時間から20時間まで対応可能で、新規プロジェクトの相談を受け付けています。">Based in Kawasaki, Japan, working remotely with teams across time zones. Available 15 to 20 hours per week for freelance work, currently booking new projects.</p>
-        <div class="hero-cta" data-glass="card">
+        <div class="hero-cta">
           <a class="btn" href="#work"><span data-zh="查看案例研究" data-ja="ケーススタディを見る">View case studies</span><span class="ar" aria-hidden="true"></span></a>
-          <a class="btn ghost" href="#rates"><span data-zh="查看費率與服務" data-ja="料金とサービスはこちら">See rates and services</span><span class="ar" aria-hidden="true"></span></a>
+          <a class="btn ghost" href="#services"><span data-zh="查看服務與費率" data-ja="サービスと料金はこちら">See services and rates</span><span class="ar" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="hero-stage" id="hero-stage">
@@ -82,9 +81,9 @@
   </section>
 
   <section class="freelance-strip" aria-label="Freelance availability" data-zh-label="接案開放狀態" data-ja-label="フリーランス受付状況">
-    <div class="wrap freelance-strip-in" data-glass="card">
+    <div class="wrap freelance-strip-in">
       <p data-zh="固定範圍的 Figma 交付，時薪 15–25 美元起。一小時 UX 審查含書面整理，US$25。" data-ja="Figmaによる固定スコープの納品、時給US$15–25から。文書まとめ付きの1時間UXレビューはUS$25です。">Fixed-scope Figma delivery, from US$15–25 per hour. A one-hour UX review with a written summary is US$25.</p>
-      <a class="tlink" href="#rates" data-zh="查看費率與服務" data-ja="料金とサービスはこちら">See rates and services</a>
+      <a class="tlink" href="#services" data-zh="查看服務與費率" data-ja="サービスと料金はこちら">See services and pricing</a>
     </div>
   </section>
 
@@ -182,7 +181,7 @@
   <section class="sec" id="rates" aria-labelledby="rates-h" data-sig="rates">
     <div class="wrap">
       <header class="sec-h"><h2 id="rates-h" class="display" data-zh="費率" data-ja="料金">Rates</h2></header>
-      <div class="rates-panel" data-glass="card">
+      <div class="rates-panel">
         <div class="rates-price"><h3><b>US$15–25</b><span data-zh="時薪起，新專案適用" data-ja="時給から、新規プロジェクト対象">Per hour to start, for new projects</span></h3><p class="rates-start"><a class="tlink" href="#services" data-zh="先從一小時審查開始，US$25" data-ja="まずは1時間レビューから、US$25">Start smaller: the one-hour review, US$25</a></p></div>
         <ul class="rates-terms" role="list">
           <li data-zh="實際費率依專案複雜度和時程議定。" data-ja="最終料金は複雑さとスケジュールに応じて決めます。"><b>Final rate by scope.</b> The rate depends on complexity and timeline.</li>
@@ -250,12 +249,10 @@
   <section class="sec contact" id="contact" aria-labelledby="ct-h" data-sig="contact">
     <div class="wrap">
       <h2 id="ct-h" class="display giant" data-zh="開始聯絡" data-ja="連絡する">Start a conversation</h2>
-      <div class="contact-card" data-glass="card">
       <a class="mail" href="mailto:harry61033@gmail.com?subject=Project%20inquiry"><span>harry61033@gmail.com</span><span class="ar" aria-hidden="true"></span></a>
       <div class="contact-grid">
         <p data-zh="告訴我你的產品、想做的範圍和預計時程。我會在一個工作日內回覆是否適合承接，以及費用評估。" data-ja="作っているもの、必要な範囲、希望時期を教えてください。対応可否と費用の目安を1営業日以内に返信します。">Tell me what you are building, what needs work and when you need it. I reply within one business day with an honest assessment of fit and cost.</p>
-        <div class="contact-side"><dl class="contact-facts"><div><dt data-zh="回覆時間" data-ja="返信目安">Response time</dt><dd data-zh="一個工作日內" data-ja="1営業日以内">Within one business day</dd></div><div><dt data-zh="所在地" data-ja="拠点">Based in</dt><dd data-zh="日本神奈川縣川崎市，JST 時區。遠距跨時區合作" data-ja="神奈川県川崎市在住、JST。時差をまたいでリモート協業">Kawasaki, Kanagawa, Japan, on JST. Remote across time zones</dd></div><div><dt data-zh="每週可投入" data-ja="対応時間">Availability</dt><dd data-zh="每週 15 至 20 小時，目前接受新專案預約" data-ja="週15時間から20時間まで対応可能、新規プロジェクトの相談を受け付けています">15 to 20 hours per week, currently booking new projects</dd></div><div><dt data-zh="語言" data-ja="言語">Languages</dt><dd data-zh="中文母語、英文 B1–B2、日文 N2 已於 2026 年 12 月受験" data-ja="中国語は母語、英語B1–B2、日本語N2は2026年12月に受験済み">Mandarin native, English B1–B2, Japanese N2 taken in December 2026</dd></div></dl><a class="tlink" href="https://www.linkedin.com/in/royxiong/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
-      </div>
+        <a class="tlink" href="https://www.linkedin.com/in/royxiong/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
   </section>
