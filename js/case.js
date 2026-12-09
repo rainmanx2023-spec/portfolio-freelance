@@ -51,9 +51,14 @@
     let device = 'd';
     const mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
     let reduce = mqReduce.matches;
-    mqReduce.addEventListener('change', (e) => { reduce = e.matches; });
+    let pendingSwap = null;   // finishes an in-flight fade instantly when the preference flips to reduce
+    let swapGen = 0;          // generation guard: a superseded swap must never write after a newer render
+    mqReduce.addEventListener('change', (e) => { reduce = e.matches; if (reduce && pendingSwap) pendingSwap(); });
 
     const render = () => {
+      swapGen++;
+      const gen = swapGen;
+      if (pendingSwap) { const p = pendingSwap; pendingSwap = null; p.cancel && p.cancel(); }
       const b = btns[cur];
       btns.forEach((t, i) => {
         t.setAttribute('aria-selected', String(i === cur));
@@ -68,9 +73,17 @@
         if (reduce) { img.src = src; }
         else {
           img.classList.add('fading');
-          const swap = () => { img.src = src; img.classList.remove('fading'); };
+          const swap = () => {
+            clearTimeout(to); img.removeEventListener('transitionend', h);
+            if (pendingSwap === swap) pendingSwap = null;
+            if (gen !== swapGen) return;
+            img.src = src; img.classList.remove('fading');
+          };
+          swap.cancel = () => { clearTimeout(to); img.removeEventListener('transitionend', h); };
           const to = setTimeout(swap, 160);
-          img.addEventListener('transitionend', function h() { clearTimeout(to); img.removeEventListener('transitionend', h); swap(); });
+          const h = () => swap();
+          pendingSwap = swap;
+          img.addEventListener('transitionend', h);
         }
       }
       img.alt = alt || '';
