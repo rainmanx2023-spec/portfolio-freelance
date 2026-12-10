@@ -41,6 +41,15 @@
     const te = $('meta[name="title-en"]');
     const tm = $('meta[name="title-' + lang + '"]');
     if (te) d.title = tm ? tm.content : te.content;
+    const swapMeta = (sel, name) => {
+      const el = $(sel); if (!el) return;
+      if (!el.dataset.enContent) el.dataset.enContent = el.content;
+      const alt = $('meta[name="' + name + '-' + lang + '"]');
+      el.content = alt ? alt.content : el.dataset.enContent;
+    };
+    swapMeta('meta[property="og:title"]', 'title');
+    swapMeta('meta[name="description"]', 'description');
+    swapMeta('meta[property="og:description"]', 'description');
     $$('[data-ja-only]').forEach((el) => { el.hidden = lang !== 'ja'; });
     $$('[data-zh],[data-ja]').forEach((el) => {
       if (lang === 'ja' && !el.dataset.ja) el.setAttribute('lang', 'en');

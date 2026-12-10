@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; style-src-attr 'none'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How I Work with AI — Roy Xiong, Product Designer</title>
-<meta name="title-en" content="How I Work with AI — Roy Xiong, Product Designer">
-<meta name="title-zh" content="我如何用 AI 工作 — Roy Xiong">
-<meta name="title-ja" content="AIとの仕事の進め方 — Roy Xiong">
-<meta name="description" content="How Roy Xiong runs an agentic design workflow: inventory first, design system before pages, copy finalized before build, multi-agent design review, automated design audits, and automated accessibility and contrast verification, with human review before anything ships. Evidence from the Vantage rebuild and the DaEX redesign.">
+<title>How I Check My Work: Roy Xiong, Product Designer</title>
+<meta name="title-en" content="How I Check My Work: Roy Xiong, Product Designer">
+<meta name="title-zh" content="我如何把關交付品質：Roy Xiong">
+<meta name="title-ja" content="品質の確認方法：Roy Xiong">
+<meta name="description" content="How Roy Xiong checks design work before delivery: inventory first, system before pages, copy locked before build, every frame read back at two widths, and a separate checking pass by me. Evidence from the Vantage rebuild and the DaEX redesign.">
+<meta name="description-zh" content="Roy Xiong 如何在交付前把關設計品質：先盤點、系統先於頁面、文案先定稿、逐幀雙寬度讀回、第二查由本人重查。證據來自 Vantage 重建與 DaEX 重新設計。">
+<meta name="description-ja" content="Roy Xiongが納品前に品質を確認する方法：棚卸しを先に、システムを画面より先に、コピーを先に確定し、フレームごとに両幅で読み戻し、2回目の確認も本人が行います。証拠はVantage再構築とDaEXリデザインです。">
 <meta name="theme-color" content="#0E0F0E">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
-<meta property="og:title" content="How I Work with AI — Roy Xiong, Product Designer">
-<meta property="og:description" content="How Roy Xiong runs an agentic design workflow: inventory first, design system before pages, copy finalized before build, multi-agent design review, automated design audits, and automated accessibility and contrast verification, with human review before anything ships. Evidence from the Vantage rebuild and the DaEX redesign.">
+<meta property="og:title" content="How I Check My Work: Roy Xiong, Product Designer">
+<meta property="og:description" content="How Roy Xiong checks design work before delivery: inventory first, system before pages, copy locked before build, every frame read back at two widths, and a separate checking pass by me. Evidence from the Vantage rebuild and the DaEX redesign.">
 <meta property="og:image" content="https://rainmanx2023-spec.github.io/portfolio-freelance/assets/og.png">
 <meta property="og:url" content="https://rainmanx2023-spec.github.io/portfolio-freelance/work/ai-workflow.html">
 <link rel="canonical" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/ai-workflow.html">
@@ -29,7 +31,7 @@
   <div class="wrap hdr-in">
     <a class="brand" href="../index.html" aria-label="Roy Xiong, home" data-zh-label="Roy Xiong，首頁" data-ja-label="Roy Xiong、ホーム">Roy Xiong</a>
     <nav class="nav lbl" aria-label="Primary navigation" data-zh-label="主要導覽" data-ja-label="主要ナビゲーション">
-      <a href="../index.html#work" aria-current="page" data-zh="作品" data-ja="ケーススタディ">Work</a>
+      <a href="../index.html#work" aria-current="page" data-zh="作品" data-ja="作品">Work</a>
       <a href="../index.html#services" data-zh="服務" data-ja="サービス">Services</a>
       <a href="../index.html#process" data-zh="合作方式" data-ja="進め方">Process</a>
       <a href="../index.html#contact" data-zh="聯絡" data-ja="連絡">Contact</a>
@@ -42,7 +44,7 @@
   </div>
 </header>
 <nav class="thumb lbl" aria-label="Quick navigation" data-zh-label="快速導覽" data-ja-label="クイックナビゲーション">
-  <a href="../index.html#work" aria-current="page" data-zh="作品" data-ja="ケーススタディ">Work</a>
+  <a href="../index.html#work" aria-current="page" data-zh="作品" data-ja="作品">Work</a>
   <a href="../index.html#services" data-zh="服務" data-ja="サービス">Services</a>
   <a href="../index.html#contact" data-zh="聯絡" data-ja="連絡">Contact</a>
 </nav>
@@ -53,29 +55,29 @@
       <p class="crumb mono">
         <a href="../index.html#process" data-zh="合作方式" data-ja="進め方">Process</a>
         <span aria-hidden="true">/</span>
-        <span data-zh="AI 工作流程" data-ja="AIワークフロー">AI workflow</span>
+        <span data-zh="品質把關" data-ja="品質の確認">Quality checks</span>
       </p>
-      <h1 class="c-title" id="ct" data-zh="我如何用 AI 工作" data-ja="AIとの仕事の進め方">How I work with AI</h1>
-      <p class="ja-notice" data-ja-only hidden>このケーススタディの要約は日本語でご覧いただけます。本文は英語で掲載しています。</p>
-      <p class="c-sub" data-zh="AI 負責量體，我負責方向、品味與最後驗收。每一個產出都要讀回檢查過，才算完成。" data-ja="AIが量を担い、私が方向性、品質の判断、最終確認を担います。すべての成果物は読み戻して確認して初めて完了です。">AI does the volume. I keep the direction, the judgement and the final check, and nothing counts as done until it has been read back and verified.</p>
+      <h1 class="c-title" id="ct" data-zh="我如何把關交付品質" data-ja="品質の確認方法">How I check my work</h1>
+      <p class="ja-notice" data-ja-only hidden>このページは日本語でもご覧いただけます。</p>
+      <p class="c-sub" data-zh="你把使用者每天要用的畫面交給一個人，合理的要求是：交到你手上的東西都驗證過。方向、取捨與最後驗收由我本人負責，每一個產出讀回檢查過才算完成。" data-ja="ユーザーが毎日使う画面を一人に任せるなら、渡されるものがすべて確認済みであることが当然の条件です。方向性、取捨選択、最終確認は私自身が担い、すべての成果物は読み戻して確認して初めて完了です。">You are trusting one person with screens your users and engineers depend on. The reasonable demand is that everything reaching you has been verified. Direction, trade-offs and final acceptance are mine, and nothing counts as done until it has been read back and checked.</p>
       <dl class="meta">
-        <div><dt class="mono" data-zh="範圍" data-ja="範囲">Scope</dt><dd data-zh="AI 代理協作設計工作流程與 AI 輔助設計生產，2026" data-ja="AIエージェント活用デザインワークフローとAI支援のデザイン生産、2026年">Agentic design workflow and AI-assisted design production, 2026</dd></div>
-        <div><dt class="mono" data-zh="角色" data-ja="役割">Role</dt><dd data-zh="方向、規則與最終驗收由我負責；量體建置與檢查由 AI 代理依規則執行" data-ja="方向性、ルール、最終確認は私の担当。量のある構築と確認はAIエージェントがルールに従って実行">Direction, rules and final acceptance are mine; AI agents do the volume build and checking under those rules</dd></div>
-        <div><dt class="mono" data-zh="證據" data-ja="証拠">Evidence</dt><dd data-zh="Vantage 網站重建 · DaEX 重新設計 · 本站" data-ja="Vantage Webサイト再構築 · DaEXリデザイン · 本サイト">Vantage website rebuild · DaEX redesign · This website</dd></div>
+        <div><dt class="mono" data-zh="範圍" data-ja="範囲">Scope</dt><dd data-zh="設計生產與品質把關流程，2026" data-ja="デザイン制作と品質確認のフロー、2026年">Design production and quality-checking routine, 2026</dd></div>
+        <div><dt class="mono" data-zh="角色" data-ja="役割">Role</dt><dd data-zh="方向、規則與最終驗收由我負責；量大的建置與初步檢查依書面規則執行；之後我用另一套清單從頭重查，含 AI 輔助比對，最終判斷由我做" data-ja="方向性、ルール、最終確認は私の担当。量の多い構築と一次確認は書面のルールに従って行い、その後、別のチェックリストで最初から確認し直します。照合にはAIツールを使い、最終判断は私が行います">Direction, rules and final acceptance are mine; high-volume build and first-pass checking run under written rules; I then re-check the work from scratch against a separate checklist, with AI-assisted comparison, and the final judgement is mine</dd></div>
+        <div><dt class="mono" data-zh="證據" data-ja="証拠">Evidence</dt><dd data-zh="Vantage 網站重建、DaEX 重新設計與本站" data-ja="Vantage Webサイト再構築、DaEXリデザイン、本サイト">The Vantage website rebuild, the DaEX redesign and this website</dd></div>
         <div><dt class="mono" data-zh="產出" data-ja="成果物">Output</dt><dd data-zh="盤點、token 系統、Hi-Fi 頁面、驗收紀錄" data-ja="インベントリ、トークンシステム、ハイファイ画面、検収記録">Inventories, token systems, hi-fi pages, acceptance records</dd></div>
       </dl>
-      <section class="recruiter-card" aria-label="Project summary" data-zh-label="專案摘要" data-ja-label="プロジェクト概要"><h2 data-zh="專案摘要" data-ja="プロジェクト概要">Project summary</h2><dl class="recruiter-grid"><div><dt data-zh="挑戰" data-ja="課題">Challenge</dt><dd data-zh="客戶問 AI 是讓設計變快，還是只產出更多沒驗證過的東西，是合理的問題。這裡的每個數字都要能追溯到來源紀錄。" data-ja="AIはデザインを速くするのか、それとも未確認の成果物を増やすだけなのか。クライアントがそう問うのは当然です。ここに載る数字はすべて、出典の記録までたどれる必要があります。">Whether AI speeds design up or just produces more unverified output is a fair question. Every figure here has to trace back to a source record.</dd></div><div><dt data-zh="專案範圍" data-ja="担当範囲">Scope</dt><dd data-zh="2026 年的 AI 代理協作設計工作流程與 AI 輔助設計生產，涵蓋 Vantage 網站重建、DaEX 重新設計與本站，每個專案都依書面規則從頭跑到尾。" data-ja="2026年のAIエージェント活用デザインワークフローとAI支援のデザイン生産。VantageのWebサイト再構築、DaEXのリデザイン、本サイトを対象とし、いずれも書面の規則で最初から最後まで進めました。">Agentic design workflow and AI-assisted design production in 2026, covering the Vantage website rebuild, the DaEX redesign and this website, each run end to end under written rules.</dd></div><div><dt data-zh="關鍵決策" data-ja="主要な判断">Key decision</dt><dd data-zh="順序本身就是品質控管：沒有分母就不開工，沒有系統就不做頁面，沒有定稿文案就不建置，沒有驗證就不算完成。" data-ja="順序そのものが品質管理です。分母がなければ始めず、システムがなければ画面を作らず、確定したコピーがなければ構築せず、確認がなければ完了にしません。">The order is the quality control: no build without a denominator, no pages without a system, no screens without final copy, and nothing is complete before it is verified.</dd></div><div><dt data-zh="交付成果" data-ja="納品内容">Delivered</dt><dd data-zh="249 項 Vantage 盤點範圍全數結清、193 個 token 值組成一套設計系統、11 頁桌機與手機版逐幀讀回並截圖檢查、7 個 DaEX 流程淺色與深色都完成。" data-ja="Vantageの棚卸し249項目を確定して完了、193個のトークン値で1つのデザインシステム、11ページをデスクトップとモバイル幅で読み戻してスクリーンショット確認、DaEXの7フローをライトとダークで完成。">249 Vantage inventory items scoped and closed, 193 token values in one design system, 11 pages at desktop and mobile widths read back and screenshot-checked, 7 DaEX flows in light and dark.</dd></div></dl></section>
+      <section class="recruiter-card" aria-label="In short" data-zh-label="重點摘要" data-ja-label="要点"><h2 data-zh="重點摘要" data-ja="要点">In short</h2><dl class="recruiter-grid"><div><dt data-zh="問題" data-ja="課題">The problem</dt><dd data-zh="買家最怕的是收到看似完成、其實沒驗證過的東西。這裡的每個數字都要能追溯到來源紀錄，查不到出處的不寫。" data-ja="買い手が最も恐れるのは、完成して見えて実は未確認の成果物を受け取ることです。ここに載る数字はすべて出典の記録までたどれる必要があり、確認できないものは書きません。">What buyers fear most is receiving work that looks finished but was never verified. Every figure here traces back to a source record; anything I cannot verify stays out.</dd></div><div><dt data-zh="我的角色" data-ja="担当">My role</dt><dd data-zh="2026 年的設計生產流程，涵蓋 Vantage 網站重建、DaEX 重新設計與本站，每個專案都依書面規則從頭跑到尾。" data-ja="2026年のデザイン制作フローです。VantageのWebサイト再構築、DaEXのリデザイン、本サイトを対象とし、いずれも書面のルールで最初から最後まで進めました。">The design production routine I ran in 2026, covering the Vantage website rebuild, the DaEX redesign and this website, each run end to end under written rules.</dd></div><div><dt data-zh="關鍵判斷" data-ja="主要な判断">The call I made</dt><dd data-zh="順序本身就是品質控管：總數沒定就不開工，系統沒建就不做頁面，文案沒定稿就不建置，沒有驗證就不算完成。" data-ja="順序そのものが品質管理です。対象の総数が決まらなければ始めず、システムがなければ画面を作らず、確定したコピーがなければ構築せず、確認がなければ完了にしません。">The order is the quality control. Scope is fixed first, the system comes before pages, copy is locked before building, and nothing is complete before it is verified.</dd></div><div><dt data-zh="交付成果" data-ja="納品">What shipped</dt><dd data-zh="249 項 Vantage 盤點範圍全數盤點結清，其中一頁驗證紀錄標記待查，未計入通過、193 個 token 值組成一套設計系統、11 頁桌機與手機版逐幀讀回並截圖檢查、7 個 DaEX 流程淺色與深色都完成。" data-ja="Vantageの棚卸し249項目をすべて確定しました。うち1ページは確認記録が不足しているため、合格には含めていません。193個のトークン値で1つのデザインシステムを構築し、11ページをデスクトップとモバイル幅で読み戻してスクリーンショット確認しました。DaEXの7フローはライトとダークで完成しています。">249 Vantage inventory items scoped and closed, with one page flagged as still to check and not counted as passed, 193 token values in one design system, 11 pages at desktop and mobile widths read back and screenshot-checked, 7 DaEX flows in light and dark.</dd></div></dl></section>
     </div>
   </section>
 
-  <div class="wrap case-disclosure"><p data-zh="本頁描述的是我本人在 2026 年實際運行的生產流程。頁面上的每個數字都來自下方連結案例的專案紀錄，不是客戶宣稱。" data-ja="このページは、2026年に私自身が実際に運用した生産フローです。数字はすべて、下記リンクのケーススタディのプロジェクト記録に基づくもので、クライアントの主張ではありません。">This page describes the production workflow I actually ran in 2026. Every number on it comes from the project records in the case studies linked below; nothing here is a client claim.</p></div>
+  <div class="wrap case-disclosure"><p data-zh="本頁描述的是我本人在 2026 年實際運行的生產與把關流程，不是客戶宣稱。" data-ja="このページは、2026年に私自身が実際に運用した制作と確認のフローです。クライアントの主張ではありません。">This page describes the production and checking routine I actually ran in 2026. Nothing here is a client claim.</p></div>
 
   <section class="chap brief">
     <div class="wrap chap-grid">
       <div class="rail mono" data-zh="簡介" data-ja="概要">Brief</div>
       <div class="body">
-        <p class="big" data-zh="客戶問 AI 是讓設計變快，還是只產出更多沒驗證過的東西，是合理的問題。我的答案是一條有紀律的流水線。" data-ja="AIはデザインを速くするのか、それとも未確認の成果物を増やすだけなのか。クライアントがそう問うのは当然です。私の答えは、規律のあるパイプラインです。">Whether AI speeds design up or just produces more unverified output is a fair question. My answer is a pipeline with rules.</p>
-        <p data-zh="本站兩個最大的專案，Vantage 全站重建與 DaEX 重新設計，從頭到尾都是用這套流程做的：先盤點、再建系統、文案先定稿、逐幀讀回檢查。流程裡的每一步都留下紀錄，所以任何一個數字都追得回出處。" data-ja="本サイトの2つの大きなプロジェクト、Vantageの全サイト再構築とDaEXのリデザインは、このフローで最初から最後まで作りました。先に棚卸し、次にシステム、コピーを先に確定し、フレームごとに確認します。各ステップに記録が残るため、どの数字も出どころをたどれます。">The two largest projects on this site, the Vantage website rebuild and the DaEX redesign, were produced this way end to end: inventory first, system second, copy locked before building, and every frame read back and checked. Each step leaves a record, so every figure can be traced back to its source.</p>
+        <p class="big" data-zh="我的做法是一條有紀律的流水線：每一步都留下紀錄。" data-ja="私のやり方は規律のあるパイプラインです。各ステップに記録が残ります。">I work in a fixed order, and every step leaves a record.</p>
+        <p data-zh="本站兩個最大的專案，Vantage 全站重建與 DaEX 重新設計，從頭到尾都是用這套流程做的：先盤點、再建系統、文案先定稿、逐幀讀回檢查。兩個專案的紀錄都在下方連結裡。" data-ja="本サイトの2つの大きなプロジェクト、Vantageの全サイト再構築とDaEXのリデザインは、このフローで最初から最後まで作りました。先に棚卸し、次にシステム、コピーを先に確定し、フレームごとに確認します。両プロジェクトの記録は下記リンクにあります。">The two largest projects on this site, the Vantage website rebuild and the DaEX redesign, were produced this way end to end: inventory first, system second, copy locked before building, and every frame read back and checked. The records from both projects are linked below.</p>
       </div>
     </div>
   </section>
@@ -86,14 +88,14 @@
         <div class="rail mono" data-zh="流程" data-ja="プロセス">The pipeline</div>
         <div>
           <h2 data-zh="四個步驟，順序不能換。" data-ja="4つのステップ、順序は変えません。">Four steps, in an order that does not change.</h2>
-          <p data-zh="順序本身就是品質控管：沒有分母就不開工，沒有系統就不做頁面，沒有定稿文案就不建置，沒有驗證就不算完成。" data-ja="順序そのものが品質管理です。分母がなければ始めず、システムがなければ画面を作らず、確定したコピーがなければ構築せず、確認がなければ完了にしません。">The order is the quality control: no build without a denominator, no pages without a system, no screens without final copy, and nothing is complete before it is verified.</p>
+          <p data-zh="每一步擋住一種常見的返工：範圍沒定就開工、頁面各做各的、文案邊做邊改、做完沒人驗證。" data-ja="各ステップは、よくある手戻りを1つずつ防ぎます。範囲が決まらないまま始める、画面ごとにばらつく、作りながら文案を変える、終わっても誰も確認しない、といった事態です。">Each step blocks a common kind of rework: starting before scope is fixed, pages drifting apart, copy changing mid-build, and finished work nobody verified.</p>
         </div>
       </div>
       <div class="cs-body"><ol class="flow-steps" role="list">
-        <li><b data-zh="先盤點，再設計" data-ja="設計の前に棚卸し">Inventory before design</b><span data-zh="Vantage 重建從原站 1,591 列盤點開始，範圍在動工前就定為 249 項。進度永遠對著分母量，不靠感覺。" data-ja="Vantageの再構築は、ライブサイトの1,591行のカタログから始まりました。範囲は249項目に固定してから着手したため、進捗は常に分母に対して測れます。">The Vantage rebuild started with a 1,591-row catalogue of the live site. Scope was fixed at 249 items before any page was built, so progress is always measured against a denominator, not a feeling.</span></li>
-        <li><b data-zh="先做系統，再做頁面" data-ja="画面の前にシステム">System before pages</b><span data-zh="193 個設計 token 先定下來，頁面再由共用元件組裝。一致性來自系統，不靠逐頁肉眼檢查。" data-ja="193個のデザイントークンを先に定義し、画面は共通コンポーネントから組み立てました。一貫性はシステムから生まれ、画面ごとの目視確認には頼りません。">193 design token values were defined up front, and pages were assembled from shared components. Consistency comes from the system, not from eyeballing every screen.</span></li>
-        <li><b data-zh="文案先定稿，再建置" data-ja="構築の前にコピー確定">Copy finalized before build</b><span data-zh="英文文案在建置前逐頁定稿。費率、監管、見證與沒有可靠來源的選項不寫進畫面；未知欄位保持空白，不用看似合理的文字填滿。" data-ja="英語コピーは構築前にページごとに確定しました。料金、規制、推薦文など、信頼できる出典のない項目は画面に入れません。不明なフィールドは、もっともらしい文章で埋めず、空のままにします。">English copy was locked page by page before building. Fees, regulation, testimonials and options without a reliable source stay out of the screens; unknown fields stay empty instead of being filled with plausible text.</span></li>
-        <li><b data-zh="建置、讀回、驗證" data-ja="構築、読み戻し、確認">Build, read back, verify</b><span data-zh="每個完成的畫面都讀回並以桌機與手機寬度截圖，逐項檢查文字、字體、隱藏節點與溢出。無障礙與對比度自動驗證在每個畫面完成前執行，通過後才算完成。" data-ja="完成したフレームはすべて読み戻し、デスクトップとモバイル幅でスクリーンショットを確認しました。文言、書体、非表示ノード、あふれを項目ごとに確認し、アクセシビリティとコントラストの自動検証をすべてのフレームで実行してから完了とします。">Every finished frame was read back and screenshotted at desktop and mobile widths. Wording, typeface, hidden nodes and overflow were checked item by item, and automated accessibility and contrast verification ran on every frame before a page counted as complete.</span></li>
+        <li><b data-zh="先盤點，再設計" data-ja="設計の前に棚卸し">Inventory before design</b><span data-zh="Vantage 重建從原站 4,506 頁的盤點開始，原始盤點 1,591 列，覆蓋範圍在動工前定為 249 項。進度永遠對著總數算，你隨時知道還剩多少。" data-ja="Vantageの再構築は、ライブサイト4,506ページの棚卸しから始まりました。元のカタログは1,591行で、対象範囲は249項目に固定してから着手しました。進捗は常に全体に対して測れるため、残りがいつでも分かります。">The Vantage rebuild started by inventorying the live site: 4,506 pages catalogued in 1,591 rows. Coverage was fixed at 249 items before any page was built, so progress is always measured against the full scope, and you can see what remains at any point.</span></li>
+        <li><b data-zh="先做系統，再做頁面" data-ja="画面の前にシステム">System before pages</b><span data-zh="193 個設計 token 先定下來，頁面再由共用元件組裝。一致性來自系統，不靠逐頁肉眼檢查，後續改版也不必逐頁重做。" data-ja="193個のデザイントークンを先に定義し、画面は共通コンポーネントから組み立てました。一貫性はシステムから生まれ、画面ごとの目視確認には頼りません。後の改修でも画面ごとに作り直す必要がありません。">193 design token values were defined up front, and pages were assembled from shared components. Consistency comes from the system, not from eyeballing every screen, and later revisions do not mean rebuilding page by page.</span></li>
+        <li><b data-zh="文案先定稿，再建置" data-ja="構築の前にコピー確定">Copy finalized before build</b><span data-zh="英文文案在建置前逐頁定稿。費率、監管、見證與沒有可靠來源的選項不寫進畫面；未知欄位保持空白，不用看似合理的文字填滿，你不會收到編造的數字。" data-ja="英語コピーは構築前にページごとに確定しました。料金、規制、推薦文など、信頼できる出典のない項目は画面に入れません。不明なフィールドは、もっともらしい文章で埋めず、空のままにします。作り話の数字が届くことはありません。">English copy was locked page by page before building. Fees, regulation, testimonials and options without a reliable source stay out of the screens; unknown fields stay empty instead of being filled with plausible text, so no invented figure reaches you.</span></li>
+        <li><b data-zh="建置、讀回、驗證" data-ja="構築、読み戻し、確認">Build, read back, verify</b><span data-zh="每個完成的畫面都讀回並以桌機與手機寬度截圖，逐項檢查文字、字體、隱藏節點與溢出。對比逐項實測、無障礙逐項檢查，通過後才算完成。" data-ja="完成したフレームはすべて読み戻し、デスクトップとモバイル幅でスクリーンショットを確認しました。文言、書体、非表示ノード、あふれを項目ごとに確認し、コントラストは実測し、アクセシビリティは項目ごとに確認してから完了とします。">Every finished frame was read back and screenshotted at desktop and mobile widths. Wording, typeface, hidden nodes and overflow were checked item by item, and contrast was measured and accessibility checked item by item before a page counted as complete.</span></li>
       </ol></div>
     </div>
   </section>
@@ -101,16 +103,16 @@
   <section class="cs alt">
     <div class="wrap">
       <div class="cs-h">
-        <div class="rail mono" data-zh="多代理分工" data-ja="マルチエージェント分担">Multi-agent work</div>
+        <div class="rail mono" data-zh="分開驗收" data-ja="検収を分ける">Separate checking</div>
         <div>
-          <h2 data-zh="方向寫成文件，執行交給代理，驗收換一組眼睛。" data-ja="方向は文書にし、実行はエージェントへ、検収は別の目で。">Direction in writing, execution by agents, acceptance by different eyes.</h2>
-          <p data-zh="我同時使用多個 AI 工具。這是多代理設計審查：不同代理分別從工藝、版面與無障礙角度檢查同一份設計，最終設計決策由我本人做。它們能互補的前提是：規則寫下來、交接留紀錄、建置的人不驗收自己的作品。" data-ja="私は複数のAIツールを併用しています。これは複数AIエージェントによるデザインレビューです。別々のエージェントがクラフト、レイアウト、アクセシビリティの角度から同じデザインを確認し、最終的なデザイン判断は私自身が行います。補完し合う条件は、ルールを文書化すること、引き継ぎに記録を残すこと、作った本人が検収しないことです。">I run several AI tools at once. This is multi-agent design review: separate agents check the same design from craft, layout, and accessibility angles, and I make every final design decision. They only complement each other under three conditions: the rules are written down, handovers leave records, and whoever builds a page does not accept their own work.</p>
+          <h2 data-zh="方向寫成文件，驗收與建置分開。" data-ja="方向は文書にし、検収は構築と分けて行います。">Direction in writing. Checking kept separate from building.</h2>
+          <p data-zh="初稿、一致性比對、變體草稿這類量大的工作，我用 AI 工具輔助。但同一份設計會再從工藝、版面與無障礙三個角度各檢查一次，第二查由我用另一套清單從頭重查，含 AI 輔助比對，最終設計決策與簽核由我本人做。規則寫下來、交接留紀錄，用任何工具都先做到這兩件事。" data-ja="初稿、一貫性の確認、バリエーションの下書きといった量の多い作業にはAIツールを使います。ただし同じデザインは、クラフト、レイアウト、アクセシビリティの3つの角度からもう一度確認し、2回目の確認は、別のチェックリストで最初から行います。照合にはAIツールを使い、最終的なデザイン判断と確認は私自身が行います。ルールを文書化し、引き継ぎに記録を残すこと。どのツールを使う場合でも、まずこれを行います。">For high-volume work like first passes, consistency comparisons and variant drafts, I use AI tools. But every design is then checked again from three angles, craft, layout and accessibility. That second pass is mine: I re-check from scratch against a separate checklist, with AI-assisted comparison, and I make every final design decision and sign-off. Written rules and recorded handovers come first, whichever tool is used.</p>
         </div>
       </div>
       <div class="cs-body"><ul class="principles" role="list">
-        <li><b data-zh="方向先寫成文件" data-ja="方向は先に文書化">Direction is written down first</b><span data-zh="範圍、規則與驗收標準是文件，不是聊天訊息。代理用的簡報和我會給人類承包商的是同一份，交接後仍然有效。" data-ja="範囲、ルール、検収基準はチャットではなく文書です。エージェントへの指示書は人間の請負業者に出すものと同じで、引き継ぎ後も有効です。">Scope, rules and acceptance criteria are documents, not chat messages. Agents work from the same brief I would hand a human contractor, and the brief survives every handover.</span></li>
-        <li><b data-zh="接手鏈，不是單點" data-ja="単一点ではなく引き継ぎチェーン">Failover, not a single point</b><span data-zh="工作沿著固定順序在多個 AI 工具之間移動。一個工具額度用完，下一個從交接紀錄接著做，不重頭開始；任何一步都不依賴單一工具在線。" data-ja="作業は決まった順序で複数のAIツール間を移動します。1つの上限に達したら、次が引き継ぎ記録から続けるため、最初からやり直しません。どの工程も単一ツールの可用性に依存しません。">Work moves through several AI tools in a fixed order. When one hits its usage limit, the next continues from the handover notes instead of restarting; no step depends on a single tool being available.</span></li>
-        <li><b data-zh="獨立驗收" data-ja="独立した検収">Independent checking</b><span data-zh="Vantage 重建的驗收總表由另一個代理彙整：11 頁裡，有一頁只有建置紀錄、沒有驗證紀錄，它被標成「待查」，沒有被湊成通過。這個標記留在紀錄裡。" data-ja="Vantage再構築の検収表は別のエージェントが作成しました。11ページのうち1ページは構築記録だけで確認記録がなかったため、「要確認」とされ、合格にはされませんでした。その印は記録に残っています。">On the Vantage rebuild, a separate agent compiled the acceptance table for all eleven pages, and marked the one page backed only by a build note as still to check. The flag stayed in the record instead of being rounded up to a pass.</span></li>
+        <li><b data-zh="方向先寫成文件" data-ja="方向は先に文書化">Direction is written down first</b><span data-zh="範圍、規則與驗收標準是文件，不是聊天訊息。工作簡報和我會給人類承包商的是同一份，交接後仍然有效。" data-ja="範囲、ルール、検収基準はチャットではなく文書です。作業指示書は人間の請負業者に出すものと同じで、引き継ぎ後も有効です。">Scope, rules and acceptance criteria are documents, not chat messages. The working brief is the same one I would hand a human contractor, and it survives every handover.</span></li>
+        <li><b data-zh="中斷也能接著做" data-ja="止まっても続けられます">Work survives interruptions</b><span data-zh="工作沿著固定順序推進，每一步都留下交接紀錄。任何一步中斷，下一步從紀錄接著做，不重頭開始，你的時程不會被單一工具或單一工作階段卡住。" data-ja="作業は決まった順序で進み、各ステップに引き継ぎ記録が残ります。どこかで止まっても次は記録から続けるため、最初からやり直しません。スケジュールは単一のツールや作業セッションに依存しません。">Work moves in a fixed order and every step leaves handover notes. If anything stops, the next step continues from the notes instead of restarting, so your timeline does not depend on one tool or one session.</span></li>
+        <li><b data-zh="兩次檢查，都由我做" data-ja="2回とも私が確認します">Checked twice, both times by me</b><span data-zh="Vantage 重建的驗收總表由我依建置紀錄逐項核對驗證紀錄彙整：11 頁裡，有一頁只有建置紀錄、沒有驗證紀錄，它被標成「待查」，沒有被湊成通過。這個標記留在紀錄裡。" data-ja="Vantage再構築の検収表は、構築記録と確認記録を私が照合して作成しました。11ページのうち1ページは構築記録だけで確認記録がなかったため、「要確認」とされ、合格にはされませんでした。その印は記録に残っています。">On the Vantage rebuild, the acceptance table for all eleven pages was compiled by me from the build records, checked against the verification records, and the one page backed only by a build note was marked still to check. The flag stayed in the record instead of being rounded up to a pass.</span></li>
       </ul></div>
     </div>
   </section>
@@ -120,13 +122,13 @@
       <div class="cs-h">
         <div class="rail mono" data-zh="我守的規則" data-ja="私のルール">Rules I keep</div>
         <div>
-          <h2 data-zh="速度不能拿證據換。" data-ja="速さと証拠は交換しません。">Speed never trades against evidence.</h2>
+          <h2 data-zh="每一項都查得到出處。" data-ja="すべての数字に出どころがあります。">Every figure has a source.</h2>
         </div>
       </div>
       <div class="cs-body"><ul class="tradeoffs" role="list">
         <li><b data-zh="事實來自紀錄" data-ja="事実は記録から">Facts come from records</b><span data-zh="頁面上的數字必須追得回來源文件。查不到出處的數字，不上線。" data-ja="ページ上の数字は出典文書までたどれる必要があります。確認できない数字は公開しません。">A number on a page must trace back to a source document. If a figure cannot be verified, it does not ship.</span></li>
         <li><b data-zh="範例資料要標明" data-ja="サンプルデータは明示">Sample data is labeled</b><span data-zh="畫面需要無法驗證的資料時，就標成範例資料，DaEX 案例就是這樣標示它的資料集。" data-ja="確認できないデータが画面に必要な場合は、サンプルデータと明示します。DaEXのケースがデータセットをそう表示しているのと同じです。">Where a screen needs data I cannot verify, it is marked as sample data, the way the DaEX case labels its dataset.</span></li>
-        <li><b data-zh="上線由我決定" data-ja="公開は私が決める">Publication is my decision</b><span data-zh="代理負責建置與檢查。上線、送出與投遞，是我本人做的決定。" data-ja="エージェントは構築と確認を担当します。公開、送信、応募は私自身が決めます。">Agents build and check. Going live, submitting and sending are decisions I make myself.</span></li>
+        <li><b data-zh="上線由我決定" data-ja="公開は私が決める">Publication is my decision</b><span data-zh="工具負責量大的建置與初步檢查。上線與送出，是我本人做的決定。" data-ja="ツールは量の多い構築と一次確認を担当します。公開と送信は私自身が決めます。">Tools handle the high-volume build and first-pass checking. Going live and sending are decisions I make myself.</span></li>
       </ul></div>
     </div>
   </section>
@@ -136,13 +138,13 @@
       <div class="rail mono" data-zh="產出" data-ja="成果">Output</div>
       <div class="body"><p class="big" data-zh="同一套流程做出了本站最大的兩個專案，也維護著本站本身。" data-ja="同じフローで本サイト最大の2プロジェクトを作り、本サイト自体も維持しています。">The same workflow produced the two largest projects on this site, and maintains this site itself.</p>
         <ul class="ledger u-mt16" role="list">
-          <li><b>249</b><span data-zh="項 Vantage 盤點範圍，全數結清">Vantage inventory items scoped and closed</span></li>
-          <li><b>193</b><span data-zh="個 token 值，組成一套設計系統">token values in one design system</span></li>
-          <li><b>11 × 2</b><span data-zh="頁 Hi-Fi，桌機與手機兩種寬度，逐幀讀回並截圖檢查">hi-fi pages at desktop and mobile widths, read back and screenshot-checked frame by frame</span></li>
-          <li><b>7</b><span data-zh="個 DaEX 流程，淺色與深色都完成">DaEX flows finished in light and dark</span></li>
+          <li><b>249</b><span data-zh="項 Vantage 盤點範圍，全數盤點結清，一頁驗證待查未計入通過" data-ja="件のVantage棚卸し範囲をすべて確定し、1ページは要確認として合格に含めていません">Vantage inventory items scoped and closed, one page flagged still to check</span></li>
+          <li><b>193</b><span data-zh="個 token 值，組成一套設計系統" data-ja="個のトークン値で1つのデザインシステム">token values in one design system</span></li>
+          <li><b>11 × 2</b><span data-zh="頁 Hi-Fi，桌機與手機兩種寬度，逐幀讀回並截圖檢查" data-ja="ページのハイファイ画面、デスクトップとモバイル両幅で読み戻してスクリーンショット確認">hi-fi pages at desktop and mobile widths, read back and screenshot-checked frame by frame</span></li>
+          <li><b>7</b><span data-zh="個 DaEX 流程，淺色與深色都完成" data-ja="つのDaEXフロー、ライトとダークで完成">DaEX flows finished in light and dark</span></li>
         </ul>
-        <p class="u-mt16" data-zh="工具包含 Figma、Claude、ChatGPT 與 Codex 類程式代理、Muse。所有 AI 產出都會經過我本人審核、修正與核准後才交付。" data-ja="ツールはFigma、Claude、ChatGPTおよびCodex系コーディングエージェント、Museです。AIの成果物はすべて、私自身が確認し、修正し、承認してから納品します。">Tools: Figma, Claude, ChatGPT, Codex-class coding agents, Muse. Every AI output passes my review, correction, and approval before it ships.</p>
-        <p class="u-mt24"><a class="tlink" href="vantage.html#ch2" data-zh="看 Vantage 網站重建" data-ja="VantageのWebサイト再構築を見る">See the Vantage website rebuild</a></p>
+        <p class="u-mt16" data-zh="工作在 Figma 裡完成，量大的檢查用 AI 工具輔助。所有產出都會經過我本人審核、修正與核准後才交付，設計決策與最終品質由我負責。" data-ja="作業はFigmaで行い、量の多い確認にはAIツールを使います。すべての成果物は私自身が確認し、修正し、承認してから納品します。デザイン判断と最終品質は私が責任を持ちます。">Work happens in Figma, with AI tools assisting the high-volume checking. Every output passes my review, correction and approval before it ships, and the design decisions and final quality are mine to answer for.</p>
+        <p class="u-mt24"><a class="tlink" href="vantage-rebuild.html#inventory" data-zh="看 Vantage 網站重建" data-ja="VantageのWebサイト再構築を見る">See the Vantage website rebuild</a></p>
         <p class="u-mt12"><a class="tlink" href="daex.html" data-zh="看 DaEX 重新設計" data-ja="DaEXのリデザインを見る">See the DaEX redesign</a></p>
       </div>
     </div>
@@ -150,11 +152,11 @@
 
   <section class="chap project-cta" aria-label="Project inquiries">
     <div class="wrap chap-grid">
-      <span class="rail lbl" data-zh="聯絡" data-ja="連絡">Contact</span>
+      <div class="rail mono" data-zh="下一步" data-ja="次のステップ">Next step</div>
       <div class="body"><div class="cta-main">
         <h2 data-zh="有類似的專案嗎？" data-ja="似たプロジェクトをお考えですか">Have a similar project?</h2>
-        <p data-zh="告訴我你的產品、想做的範圍和預計時程。我會在一個工作日內回覆是否適合承接，以及費用評估。" data-ja="作っているもの、必要な範囲、希望時期を教えてください。対応可否と費用の目安を1営業日以内に返信します。">Tell me what you are building, what needs work and when you need it. I reply within one business day with an honest assessment of fit and cost.</p>
-        <div class="hero-cta"><a class="btn" href="mailto:harry61033@gmail.com?subject=Project%20inquiry"><span data-zh="寄信給 Roy" data-ja="Royにメール">Email Roy</span><span class="ar" aria-hidden="true"></span></a><a class="btn ghost" href="../index.html#rates"><span data-zh="查看費率與服務" data-ja="料金とサービスはこちら">See rates and services</span><span class="ar" aria-hidden="true"></span></a></div></div><dl class="cta-facts"><div><dt data-zh="每週可投入" data-ja="対応時間">Availability</dt><dd data-zh="每週 15 至 20 小時" data-ja="週15時間から20時間まで対応可能">15 to 20 hours per week</dd></div><div><dt data-zh="費率" data-ja="料金">Rates</dt><dd data-zh="每小時 US$15 至 25 起" data-ja="時給US$15–25から">US$15–25 per hour to start</dd></div><div><dt data-zh="一小時審查" data-ja="1時間レビュー">One-hour review</dt><dd data-zh="US$25，含書面整理" data-ja="US$25、文書まとめ込み">US$25, written summary included</dd></div></dl>
+        <p data-zh="告訴我你的產品、想做的範圍和預計時程。我會在一個工作日內回覆；不適合就直說，並附費用評估。" data-ja="作っているもの、必要な範囲、希望時期を教えてください。1営業日以内に返信します。合わない場合はその旨を率直にお伝えし、費用の目安も添えます。">Tell me what you are building, what needs work and when you need it. I reply within one business day, tell you plainly if I am not the right fit, and include a cost estimate either way.</p>
+        <div class="hero-cta"><a class="btn" href="mailto:harry61033@gmail.com?subject=Project%20inquiry"><span data-zh="寄信給 Roy" data-ja="Royにメール">Email Roy</span><span class="ar" aria-hidden="true"></span></a><a class="btn ghost" href="../index.html#rates"><span data-zh="查看費率與服務" data-ja="料金とサービスはこちら">See rates and services</span><span class="ar" aria-hidden="true"></span></a></div></div><dl class="cta-facts"><div><dt data-zh="每週可投入" data-ja="対応時間">Availability</dt><dd data-zh="每週 15 至 20 小時" data-ja="週15時間から20時間まで対応可能">15 to 20 hours per week</dd></div><div><dt data-zh="價格" data-ja="料金">Prices</dt><dd data-zh="固定價格 US$79 起，範圍公開" data-ja="固定価格US$79から、範囲は公開">Fixed prices from US$79, scope public</dd></div><div><dt data-zh="首流程審查" data-ja="ファーストフロー・レビュー">First-Flow Review</dt><dd data-zh="US$79，含一頁 Top 5 摘要" data-ja="US$79、1ページのTop 5まとめ込み">US$79, one-page Top 5 summary included</dd></div></dl>
       </div>
     </div>
   </section>
@@ -173,7 +175,7 @@
 </main>
 <footer class="wrap foot mono">
         <span>&copy; 2026 Roy Xiong</span>
-        <span class="foot-loc"><span data-zh="日本 · JST" data-ja="日本 · JST">Based in Japan · JST</span><span class="jst-clock" aria-hidden="true"></span></span>
+        <span class="foot-loc"><span data-zh="日本，JST 時區" data-ja="日本、JST">Based in Japan, on JST</span><span class="jst-clock" aria-hidden="true"></span></span>
         <a href="../index.html#work" data-zh="返回作品列表" data-ja="作品一覧に戻る">All work</a>
       </footer>
 
