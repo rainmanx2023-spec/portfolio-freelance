@@ -112,6 +112,7 @@
     let p = 0.5, target = 0.5, raf = 0, dragging = false;
     const apply = () => {
       wipe.style.setProperty('--p', p.toFixed(4));
+      range.style.setProperty('--rp', p.toFixed(4));
       range.value = String(Math.round(p * 100));
     };
     const tick = () => {
@@ -133,7 +134,10 @@
     apply();
     onReduce.push(() => { cancelAnimationFrame(raf); raf = 0; p = target; apply(); });
     range.addEventListener('input', () => go(Number(range.value) / 100, true));
+    // native image drag would fire pointercancel mid-swipe and kill the drag; block it structurally
+    wipe.addEventListener('dragstart', (e) => e.preventDefault());
     wipe.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
       dragging = true;
       wipe.setPointerCapture(e.pointerId);
       go(ratioFromX(e.clientX), true);
@@ -229,7 +233,7 @@
   document.addEventListener('langchange', syncDialogLabels);
   function open(i, trigger) {
     if (lb.classList.contains('open')) return;
-    opener = trigger;
+    opener = (trigger && trigger.dataset && trigger.dataset.returnFocusId && document.getElementById(trigger.dataset.returnFocusId)) || trigger;
     show(i);
     lb.classList.add('open');
     closeButton.focus();

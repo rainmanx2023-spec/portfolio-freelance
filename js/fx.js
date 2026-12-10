@@ -145,11 +145,29 @@
     const slides = $$('.hero-screen img', stage);
     const btns = $$('.hero-ctl [data-slide]', stage);
     if (slides.length && btns.length) {
-      let cur = 0, timer = 0, touched = false;
-      const show = (i) => {
-        cur = (i + slides.length) % slides.length;
+      let cur = 0, timer = 0, touched = false, swapToken = 0;
+      const screen = $('.hero-screen', stage);
+      const apply = (i) => {
+        cur = i;
         slides.forEach((s, j) => { s.classList.toggle('on', j === cur); s.setAttribute('aria-hidden', String(j !== cur)); });
         btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === cur)));
+        if (screen) screen.removeAttribute('data-error');
+      };
+      const show = (i) => {
+        const target = (i + slides.length) % slides.length;
+        if (target === cur && slides[cur].classList.contains('on')) return;
+        const img = slides[target];
+        const my = ++swapToken;
+        const ready = img.complete && img.naturalWidth > 0 ? Promise.resolve() : img.decode();
+        ready.then(() => { if (my === swapToken) apply(target); }).catch(() => {
+          if (my !== swapToken) return;
+          // keep the current screen; surface the missing one as a designed frame
+          // state and announce it (the ::after text is visual only)
+          if (screen) { screen.dataset.error = '1'; screen.dataset.fallback = img.alt || ''; }
+          btns[target].setAttribute('aria-disabled', 'true');
+          const live = $('#hero-status-live');
+          if (live) { const ja = root.lang === 'ja', zh = root.lang === 'zh-Hant'; live.textContent = (ja ? '画像を読み込めませんでした。現在の画面を表示しています。' : zh ? '圖片載入失敗，目前顯示原畫面。' : 'That screen could not be loaded. The current screen stays in view.') + ' ' + (img.alt || ''); }
+        });
       };
       const stop = () => { if (timer) { clearInterval(timer); timer = 0; } };
       let userPaused = false;
@@ -158,45 +176,37 @@
         if (touched || reduce || isStatic || halted || userPaused || d.hidden || stage.matches(':focus-within')) return;
         timer = setInterval(() => { if (halted) { stop(); return; } show(cur + 1); }, 6000);
       };
-      btns.forEach((b, j) => b.addEventListener('click', () => { touched = true; stop(); show(j); }));
+      btns.forEach((b, j) => b.addEventListener('click', () => {
+        if (b.getAttribute('aria-disabled') === 'true') { const live = $('#hero-status-live'); if (live) { const ja = root.lang === 'ja', zh = root.lang === 'zh-Hant'; live.textContent = ja ? 'この画面は読み込めませんでした。' : zh ? '這個畫面載入失敗。' : 'That screen could not be loaded.'; } return; }
+        touched = true; stop(); show(j);
+      }));
       const pauseBtn = $('#hero-pause');
-      if (pauseBtn) pauseBtn.addEventListener('click', () => { userPaused = !userPaused; pauseBtn.setAttribute('aria-pressed', String(userPaused)); d.dispatchEvent(new CustomEvent('heropause', { detail: userPaused })); if (userPaused) stop(); else play(); });
+      // label-swap action button (not a toggle): no aria-pressed, so the
+      // announced name always matches the action it performs
+      const paintPause = () => {
+        if (!pauseBtn) return;
+        const ja = root.lang === 'ja', zh = root.lang === 'zh-Hant';
+        pauseBtn.textContent = userPaused ? (ja ? '動きを再開' : zh ? '恢復動態' : 'Resume motion') : (ja ? '動きを止める' : zh ? '暫停動態' : 'Pause motion');
+        pauseBtn.dataset.zh = userPaused ? '恢復動態' : '暫停動態';
+        pauseBtn.dataset.ja = userPaused ? '動きを再開' : '動きを止める';
+        pauseBtn.classList.toggle('is-paused', userPaused);
+      };
+      if (pauseBtn) pauseBtn.addEventListener('click', () => { userPaused = !userPaused; paintPause(); d.dispatchEvent(new CustomEvent('heropause', { detail: userPaused })); if (userPaused) stop(); else play(); });
+      d.addEventListener('langchange', paintPause);
       stage.addEventListener('pointerenter', stop);
       stage.addEventListener('pointerleave', play);
       stage.addEventListener('focusin', stop);
       d.addEventListener('visibilitychange', () => { if (d.hidden) stop(); else play(); });
-      show(0);
+      apply(0);   // hide inactive slides for AT from the first frame
       play();
     }
   }
 })();
 
-/* ---------- P1 signature: hero drift on scroll + JST clock ---------- */
+/* ---------- JST clock ---------- */
 (() => {
   'use strict';
   const d = document;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const isStatic = d.documentElement.classList.contains('static');
-  // hero drift: transform-only, stops when scroll stops, off for reduced-motion/touch/narrow
-  const stage = d.querySelector('#hero-stage .hero-screen, #hero-stage');
-  if (stage && !reduce && !isStatic && fine && innerWidth > 1024) {
-    let raf = 0, lastY = -1;
-    const tick = () => {
-      raf = 0;
-      if (d.hidden) return;
-      const y = scrollY;
-      if (y === lastY) return;
-      lastY = y;
-      const p = Math.min(1, Math.max(0, y / 600));
-      stage.style.transform = 'translateY(' + (-12 * p).toFixed(2) + 'px)';
-      raf = requestAnimationFrame(tick);
-    };
-    const wake = () => { if (!raf && !d.hidden) raf = requestAnimationFrame(tick); };
-    addEventListener('scroll', wake, { passive: true });
-    d.addEventListener('visibilitychange', () => { if (!d.hidden) wake(); });
-    wake();
-  }
   // JST clock in footer
   const clocks = d.querySelectorAll('.jst-clock');
   if (clocks.length) {

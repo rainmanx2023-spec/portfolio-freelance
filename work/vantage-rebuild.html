@@ -128,7 +128,7 @@
           <button type="button" class="ctab" role="tab" id="sys-tab-2" aria-controls="sys-panel-2" aria-selected="false" tabindex="-1" data-zh="元件">Components</button>
           <button type="button" class="ctab" role="tab" id="sys-tab-3" aria-controls="sys-panel-3" aria-selected="false" tabindex="-1" data-zh="頁面版型">Page templates</button>
         </div>
-        <div class="cpanel" role="tabpanel" id="sys-panel-1" aria-labelledby="sys-tab-1">
+        <div class="cpanel" role="tabpanel" tabindex="0" id="sys-panel-1" aria-labelledby="sys-tab-1">
           <div class="swatch-group"><span class="mono" data-zh="淺色語意色彩">Semantic colors, light</span><ul class="swatches" role="list">
             <li class="sw-002329"><b>#002329</b><span data-zh="主文字">main text</span></li>
             <li class="sw-D43D14"><b>#D43D14</b><span data-zh="主按鈕">primary action</span></li>
@@ -148,7 +148,7 @@
             <li data-zh="頁首高度桌機 60px、手機 44px；按鈕與欄位圓角 4px，觸控目標至少 44px。">The header is 60px on desktop and 44px on mobile. Buttons and fields use a 4px radius, with touch targets of at least 44px.</li>
           </ul>
         </div>
-        <div class="cpanel" role="tabpanel" id="sys-panel-2" aria-labelledby="sys-tab-2" hidden>
+        <div class="cpanel" role="tabpanel" tabindex="0" id="sys-panel-2" aria-labelledby="sys-tab-2" hidden>
           <div class="comp-grid">
             <figure class="screen-shot wide"><img src="../assets/img/vw-c01.webp" srcset="../assets/img/vw-c01-400.webp 400w, ../assets/img/vw-c01-800.webp 800w, ../assets/img/vw-c01.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="105" alt="C01 navigation crop from the rebuilt home page" loading="lazy" decoding="async"><figcaption data-zh="C01 導覽：每一頁共用，含揭露列與頁首。">C01 navigation: shared by every page, disclosure bar and header.</figcaption></figure>
             <figure class="screen-shot"><img src="../assets/img/vw-c07.webp" srcset="../assets/img/vw-c07-400.webp 400w, ../assets/img/vw-c07.webp 510w" sizes="(max-width: 760px) 100vw, 540px" width="510" height="150" alt="C07 primary action button, Continue your application" loading="lazy" decoding="async"><figcaption data-zh="C07 主按鈕：開戶六步與登入頁的送出動作都用它。">C07 primary action: the submit action across the six opening steps and login.</figcaption></figure>
@@ -156,7 +156,7 @@
             <figure class="screen-shot wide"><img src="../assets/img/vw-c23.webp" srcset="../assets/img/vw-c23-400.webp 400w, ../assets/img/vw-c23-800.webp 800w, ../assets/img/vw-c23.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="470" alt="C23 footer crop with Help Center and risk wording" loading="lazy" decoding="async"><figcaption data-zh="C23 頁尾：每一頁共用，含 Help Center 與風險揭露句。">C23 footer: shared by every page, with the Help Center link and risk wording.</figcaption></figure>
           </div>
         </div>
-        <div class="cpanel" role="tabpanel" id="sys-panel-3" aria-labelledby="sys-tab-3" hidden>
+        <div class="cpanel" role="tabpanel" tabindex="0" id="sys-panel-3" aria-labelledby="sys-tab-3" hidden>
           <div class="duo duo-2">
             <figure class="screen-shot"><img src="../assets/img/vw-p002-d.webp" srcset="../assets/img/vw-p002-d-400.webp 400w, ../assets/img/vw-p002-d-800.webp 800w, ../assets/img/vw-p002-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1887" alt="Content page template: site search, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="內容頁版型：站內搜尋。揭露列、行銷導覽、麵包屑、工作區、頁尾。">Content template: site search. Disclosure bar, marketing navigation, breadcrumb, work area, footer.</figcaption></figure>
             <figure class="screen-shot"><img src="../assets/img/vw-step1-d.webp" srcset="../assets/img/vw-step1-d-400.webp 400w, ../assets/img/vw-step1-d-800.webp 800w, ../assets/img/vw-step1-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1390" alt="Form page template: account opening step 1, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="表單頁版型：開戶第 1 步。同一套導覽與頁尾，頁首改為流程版，工作區換成表單與步驟指示。">Form template: account opening step 1. The same navigation and footer, a process header, and a form with a step indicator.</figcaption></figure>
@@ -182,14 +182,14 @@
         <figure class="screen-shot m-shot"><div class="m-frame"><div class="m-scroll" tabindex="0" role="region" aria-label="Scrollable mobile page screenshot"><img src="../assets/img/vw-p001-m.webp" srcset="../assets/img/vw-p001-m-400.webp 400w, ../assets/img/vw-p001-m.webp 780w" sizes="300px" width="780" height="13070" alt="Rebuilt Vantage home page, mobile frame" loading="lazy" decoding="async"></div></div><figcaption data-zh="手機版首頁：同一內容直向重新編排，閱讀順序不變。">The home page on mobile: the same content re-stacked vertically, reading order unchanged.</figcaption></figure>
       </div>
 
-      <h3 class="u-mt28" data-zh="P002 站內搜尋">P002 · Site search</h3>
+      <h3 class="u-mt24" data-zh="P002 站內搜尋">P002 · Site search</h3>
       <p class="copy u-mt12" data-zh="搜尋頁把輸入、分類、結果與分頁放在同一條工作路徑上。結果列使用已定稿頁面的標題與原站路徑，不編造搜尋結果。">Search puts the input, category, results and pagination on one working path. Result rows use the titles and paths of pages that were actually finalized; no search results are invented.</p>
       <div class="duo">
         <figure class="screen-shot"><img src="../assets/img/vw-p002-d.webp" srcset="../assets/img/vw-p002-d-400.webp 400w, ../assets/img/vw-p002-d-800.webp 800w, ../assets/img/vw-p002-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1887" alt="Rebuilt site search page, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="站內搜尋：搜尋表單、結果與分頁。">Site search: form, results and pagination.</figcaption></figure>
         <figure class="screen-shot m-shot"><div class="m-frame"><div class="m-scroll" tabindex="0" role="region" aria-label="Scrollable mobile page screenshot"><img src="../assets/img/vw-p002-m.webp" width="390" height="1623" alt="Rebuilt site search page, mobile frame" loading="lazy" decoding="async"></div></div><figcaption data-zh="手機版搜尋：表單與結果直向堆疊。">Search on mobile: form and results stacked.</figcaption></figure>
       </div>
 
-      <h3 class="u-mt28" data-zh="P003 系統維護">P003 · System maintenance</h3>
+      <h3 class="u-mt24" data-zh="P003 系統維護">P003 · System maintenance</h3>
       <p class="copy u-mt12" data-zh="維護頁保留服務、狀態、開始、結束、時區與最後更新六個欄位。定稿沒有可用的維護事件時，畫面直接呈現目前沒有公告，不虛構日期或事故。手機版把六欄改成兩行三欄。">The maintenance page keeps six fields: service, status, start, end, time zone and last updated. With no real maintenance event in the final copy, the page states plainly that there is no notice, instead of inventing dates or incidents. On mobile the six columns become two rows of three.</p>
       <div class="duo">
         <figure class="screen-shot"><img src="../assets/img/vw-p003-d.webp" srcset="../assets/img/vw-p003-d-400.webp 400w, ../assets/img/vw-p003-d-800.webp 800w, ../assets/img/vw-p003-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1298" alt="Rebuilt system maintenance page, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="系統維護：六欄維護表格與無公告狀態。">System maintenance: the six-field table and the no-notice state.</figcaption></figure>
@@ -234,7 +234,7 @@
         <p class="step-actions"><button type="button" class="btn ghost step-full" data-target="#full-step1-d"><span data-zh="查看完整畫面">View the full frame</span><span class="ar" aria-hidden="true"></span></button></p>
       </div>
 
-      <h3 class="u-mt28" data-zh="完整長幀：桌機">Full frames · Desktop</h3>
+      <h3 class="u-mt24" data-zh="完整長幀：桌機">Full frames · Desktop</h3>
       <div class="gallery desk">
         <figure><img id="full-step1-d" src="../assets/img/vw-step1-d.webp" srcset="../assets/img/vw-step1-d-400.webp 400w, ../assets/img/vw-step1-d-800.webp 800w, ../assets/img/vw-step1-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1390" alt="Step 1 residence, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="第 1 步 · 居住地">Step 1 · Residence</figcaption></figure>
         <figure><img id="full-step2-d" src="../assets/img/vw-step2-d.webp" srcset="../assets/img/vw-step2-d-400.webp 400w, ../assets/img/vw-step2-d-800.webp 800w, ../assets/img/vw-step2-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1359" alt="Step 2 login details, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="第 2 步 · 登入資料">Step 2 · Login details</figcaption></figure>
@@ -244,7 +244,7 @@
         <figure><img id="full-step6-d" src="../assets/img/vw-step6-d.webp" srcset="../assets/img/vw-step6-d-400.webp 400w, ../assets/img/vw-step6-d-800.webp 800w, ../assets/img/vw-step6-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1758" alt="Step 6 documents, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="第 6 步 · 文件">Step 6 · Documents</figcaption></figure>
         <figure><img id="full-outcome-d" src="../assets/img/vw-outcome-d.webp" srcset="../assets/img/vw-outcome-d-400.webp 400w, ../assets/img/vw-outcome-d-800.webp 800w, ../assets/img/vw-outcome-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1160" alt="Application outcome, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="分支 · 申請結果">Branch · Outcome</figcaption></figure>
       </div>
-      <h3 class="u-mt28" data-zh="完整長幀：手機">Full frames · Mobile</h3>
+      <h3 class="u-mt24" data-zh="完整長幀：手機">Full frames · Mobile</h3>
       <div class="gallery">
         <figure><img id="full-step1-m" src="../assets/img/vw-step1-m.webp" width="390" height="1212" alt="Step 1 residence, full mobile frame" loading="lazy" decoding="async"><figcaption data-zh="第 1 步 · 居住地">Step 1 · Residence</figcaption></figure>
         <figure><img id="full-step2-m" src="../assets/img/vw-step2-m.webp" width="390" height="1200" alt="Step 2 login details, full mobile frame" loading="lazy" decoding="async"><figcaption data-zh="第 2 步 · 登入資料">Step 2 · Login details</figcaption></figure>
@@ -271,7 +271,7 @@
         <figure class="screen-shot"><img src="../assets/img/vw-outcome-d.webp" srcset="../assets/img/vw-outcome-d-400.webp 400w, ../assets/img/vw-outcome-d-800.webp 800w, ../assets/img/vw-outcome-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1160" alt="Application outcome page, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="桌機 1440：申請結果。">Desktop 1440: application outcome.</figcaption></figure>
         <figure class="screen-shot m-shot"><div class="m-frame"><div class="m-scroll" tabindex="0" role="region" aria-label="Scrollable mobile page screenshot"><img src="../assets/img/vw-outcome-m.webp" width="390" height="1016" alt="Application outcome page, mobile frame" loading="lazy" decoding="async"></div></div><figcaption data-zh="手機 390：申請結果。">Mobile 390: application outcome.</figcaption></figure>
       </div>
-      <h3 class="u-mt28" data-zh="S-L01 客戶入口登入">S-L01 · Client portal login</h3>
+      <h3 class="u-mt24" data-zh="S-L01 客戶入口登入">S-L01 · Client portal login</h3>
       <p class="copy u-mt12" data-zh="登入頁是獨立旅程，不接在開戶六步之後。畫面把 Email、手機與 Telegram 三種登入方式放在左欄，把帳號密碼表單放在右欄，讓使用者先選方式，再輸入憑證。">Login is its own journey; it does not continue from step six. Email, phone and Telegram sign-in methods sit in the left column and the credential form in the right, so the user picks a method before entering credentials.</p>
       <div class="duo">
         <figure class="screen-shot"><img src="../assets/img/vw-login-d.webp" srcset="../assets/img/vw-login-d-400.webp 400w, ../assets/img/vw-login-d-800.webp 800w, ../assets/img/vw-login-d.webp 1440w" sizes="(max-width: 760px) 100vw, 1100px" width="1440" height="1424" alt="Client portal login page, full desktop frame" loading="lazy" decoding="async"><figcaption data-zh="桌機 1440：三種登入方式與憑證表單。">Desktop 1440: three sign-in methods and the credential form.</figcaption></figure>
