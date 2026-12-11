@@ -687,6 +687,7 @@ html[lang="zh-Hant"] body,html[lang="ja"] body{line-height:1.75}
 .hero-copy{padding-block:clamp(8px,2vw,24px)}
 .lead{color:color-mix(in srgb,var(--text) 76%,var(--mute));max-width:36em}
 .hero-status{font-size:var(--fs-small);line-height:1.65;max-width:52ch;margin-top:24px;padding-top:20px;box-shadow:inset 0 1px 0 var(--line)}
+.hero-proof{color:var(--mute);font-size:var(--fs-small);line-height:1.65;max-width:52ch;margin-top:12px}
 .hero-cta{margin-top:clamp(24px,3.2vw,40px)}
 .btn{letter-spacing:.01em}
 .hero-stage{gap:16px}
