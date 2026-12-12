@@ -4,28 +4,29 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; style-src-attr 'none'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Moneta Markets: trading screens traders can read at a glance: Roy Xiong</title>
-<meta name="title-en" content="Moneta Markets Case Study: Roy Xiong, Product Designer">
-<meta name="title-zh" content="Moneta Markets 案例研究: Roy Xiong">
-<meta name="title-ja" content="Moneta Markets ケーススタディ: Roy Xiong">
-<meta name="description" content="Moneta Markets trading screens redesigned so quotes, positions and orders read in the order traders check them. Eight months of Figma designs and component specs handed to the engineering team. By Roy Xiong, fintech product designer.">
+<title>Moneta Markets Case Study — Roy Xiong, Product Designer</title>
+<meta name="title-en" content="Moneta Markets Case Study — Roy Xiong, Product Designer">
+<meta name="title-zh" content="Moneta Markets 案例研究 — Roy Xiong">
+<meta name="title-ja" content="Moneta Markets ケーススタディ — Roy Xiong">
+<meta name="description" content="Moneta Markets trading app UI by Product Designer Roy Xiong: reading-order layout, order-flow hierarchy and account navigation, delivered as Figma specs to a Taiwan engineering team. Freelance product design for fintech and SaaS teams, delivered as Figma files with component specs.">
 <meta name="theme-color" content="#0E0F0E">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Moneta Markets Case Study: Roy Xiong, Product Designer">
-<meta property="og:description" content="Moneta Markets trading screens redesigned so quotes, positions and orders read in the order traders check them. Eight months of Figma designs and component specs handed to the engineering team. By Roy Xiong, fintech product designer.">
+<meta property="og:title" content="Moneta Markets Case Study — Roy Xiong, Product Designer">
+<meta property="og:description" content="Moneta Markets trading app UI by Product Designer Roy Xiong: reading-order layout, order-flow hierarchy and account navigation, delivered as Figma specs to a Taiwan engineering team. Freelance product design for fintech and SaaS teams, delivered as Figma files with component specs.">
 <meta property="og:image" content="https://rainmanx2023-spec.github.io/portfolio-freelance/assets/og.png">
 <meta property="og:url" content="https://rainmanx2023-spec.github.io/portfolio-freelance/work/moneta.html">
 <link rel="canonical" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/moneta.html">
 <link rel="preload" href="../fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/AlbertSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
-<script src="../js/boot.js"></script>
-<script src="../js/lenis.min.js" defer></script><script src="../js/main.js" defer></script><script src="../js/fx.js" defer></script>
+<link rel="stylesheet" href="../css/glass.css">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready');},600);</script>
+<script src="../js/lenis.min.js" defer></script><script src="../js/main.js" defer></script><script src="../js/fx.js" defer></script><script src="../js/liquid-glass.js" defer></script><script src="../js/glass-init.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-zh="跳到主要內容" data-ja="コンテンツへスキップ">Skip to content</a>
-<header class="hdr" id="hdr">
+<header class="hdr" id="hdr" data-glass="nav">
   <div class="wrap hdr-in">
     <a class="brand" href="../index.html" aria-label="Roy Xiong, home" data-zh-label="Roy Xiong，首頁" data-ja-label="Roy Xiong、ホーム">Roy Xiong</a>
     <nav class="nav lbl" aria-label="Primary navigation" data-zh-label="主要導覽" data-ja-label="主要ナビゲーション">
@@ -42,8 +43,8 @@
   </div>
 </header>
 
-<nav class="thumb lbl" aria-label="Quick navigation" data-zh-label="快速導覽" data-ja-label="クイックナビゲーション">
-  <a href="../index.html#work" data-zh="作品" data-ja="ケーススタディ">Work</a>
+<nav class="thumb lbl" data-glass="nav" aria-label="Quick navigation" data-zh-label="快速導覽" data-ja-label="クイックナビゲーション">
+  <a href="../index.html#work" aria-current="page" data-zh="作品" data-ja="ケーススタディ">Work</a>
   <a href="../index.html#services" data-zh="服務" data-ja="サービス">Services</a>
   <a href="../index.html#contact" data-zh="聯絡" data-ja="連絡">Contact</a>
 </nav>
@@ -57,14 +58,13 @@
         <span data-zh="案例研究" data-ja="ケーススタディ">Case study</span>
       </p>
       <h1 class="c-title" id="ct">Moneta Markets</h1>
-      <p class="ja-notice" data-ja-only hidden>このケーススタディの要約は日本語でご覧いただけます。本文は英語で掲載しています。</p>
       <dl class="meta">
         <div><dt class="mono" data-zh="客戶" data-ja="クライアント">Client</dt><dd data-zh="Moneta Markets，外匯與差價合約經紀商">Moneta Markets, FX/CFD broker</dd></div>
-        <div><dt class="mono" data-zh="期間" data-ja="期間">Period</dt><dd>2025.12 to 2026.07</dd></div>
+        <div><dt class="mono" data-zh="期間" data-ja="期間">Period</dt><dd>2025.12 – 2026.07</dd></div>
         <div><dt class="mono" data-zh="角色" data-ja="役割">Role</dt><dd data-zh="UI/UX Designer · 遠距合約，八個月">UI/UX Designer · Remote contract, eight months</dd></div>
-        <div><dt class="mono" data-zh="協作" data-ja="エンジニアリング">Engineering</dt><dd data-zh="台灣工程團隊，非同步 Figma 交付">Taiwan team, async Figma handoff</dd></div>
+        <div><dt class="mono" data-zh="協作" data-ja="エンジニアリング">Engineering</dt><dd data-zh="台灣工程團隊，非同步 Figma 交付">Taiwan team, async Figma handoff</dd></div><div><dt class="mono" data-zh="團隊" data-ja="チーム">Team</dt><dd>Sole designer; Taiwan engineering team, async handoff</dd></div><div><dt class="mono" data-zh="上線" data-ja="公開">Shipped</dt><dd>Designs and component specs delivered to engineering</dd></div><div><dt class="mono" data-zh="成果" data-ja="成果">Result</dt><dd>3 workstreams handed off in one spec format; 6 case screens</dd></div><div><dt class="mono" data-zh="來源" data-ja="出典">Source</dt><dd>Case screens and design record; Positions and Account frames redrawn, sample data</dd></div>
       </dl>
-      <section class="recruiter-card" aria-label="In short" data-zh-label="重點摘要" data-ja-label="要点"><h2 data-zh="重點摘要" data-ja="要点">In short</h2><dl class="recruiter-grid"><div><dt data-zh="問題" data-ja="課題">The problem</dt><dd data-zh="報價、持倉與下單動作在同一個小畫面上互相搶注意力。" data-ja="気配値、ポジション、注文操作が小さな取引画面で競合していました。">Quotes, positions and order actions competed for attention on one small trading screen.</dd></div><div><dt data-zh="我的角色" data-ja="担当">My role</dt><dd data-zh="八個月遠距合約的 UI/UX Designer，負責交易畫面、下單流程與帳戶導覽。" data-ja="8か月のリモート契約でUI/UXデザイナーを担当し、取引画面、注文フロー、アカウント導線を扱いました。">UI/UX Designer on an eight-month remote contract, covering trading screens, order flow and account navigation.</dd></div><div><dt data-zh="關鍵判斷" data-ja="主要な判断">The call I made</dt><dd data-zh="先定閱讀順序，讓報價、持倉與動作照交易者查看的次序排列。" data-ja="読み順を優先し、気配値、ポジション、操作をトレーダーが確認する順序に合わせました。">Reading order came first: quotes, positions and actions follow the order a trader checks them.</dd></div><div><dt data-zh="交付成果" data-ja="納品">What shipped</dt><dd data-zh="八個月內完成三條工作線的 Figma 設計與元件規格，並交付台灣工程團隊。" data-ja="8か月で3つのワークストリームのFigmaデザインとコンポーネント仕様を台湾のエンジニアリングチームへ引き渡しました。">Eight months of Figma designs and component specs were handed to the Taiwan engineering team across three workstreams.</dd></div></dl></section>
+      <section class="recruiter-card" data-glass="card" aria-label="Project summary" data-zh-label="專案摘要" data-ja-label="プロジェクト概要"><h2 data-zh="專案摘要" data-ja="プロジェクト概要">Project summary</h2><dl class="recruiter-grid"><div><dt data-zh="挑戰" data-ja="課題">Challenge</dt><dd data-zh="報價、持倉與下單動作在同一個小畫面上互相搶注意力。" data-ja="気配値、ポジション、注文操作が小さな取引画面で競合していました。">Quotes, positions and order actions competed for attention on one small trading screen.</dd></div><div><dt data-zh="專案範圍" data-ja="担当範囲">Scope</dt><dd data-zh="八個月遠距合約的 UI/UX Designer，負責交易畫面、下單流程與帳戶導覽。" data-ja="8か月のリモート契約でUI/UXデザイナーを担当し、取引画面、注文フロー、アカウント導線を扱いました。">UI/UX Designer on an eight-month remote contract, covering trading screens, order flow and account navigation.</dd></div><div><dt data-zh="關鍵決策" data-ja="主要な判断">Key decision</dt><dd data-zh="先定閱讀順序，讓報價、持倉與動作照交易者查看的次序排列。" data-ja="読み順を優先し、気配値、ポジション、操作をトレーダーが確認する順序に合わせました。">Reading order came first: quotes, positions and actions follow the order a trader checks them.</dd></div><div><dt data-zh="交付成果" data-ja="納品内容">Delivered</dt><dd data-zh="八個月內完成三條工作線的 Figma 設計與元件規格，並交付台灣工程團隊。" data-ja="8か月で3つのワークストリームのFigmaデザインとコンポーネント仕様を台湾のエンジニアリングチームへ引き渡しました。">Eight months of Figma designs and component specs were handed to the Taiwan engineering team across three workstreams.</dd></div></dl></section>
       <div class="c-stage">
         <div class="stage">
           <div class="phones">
@@ -77,7 +77,7 @@
     </div>
   </section>
 
-  <div class="wrap case-disclosure"><p data-zh="依守秘義務，本案例畫面使用產品的範例數據，其中持倉與帳戶兩幀依設計紀錄重繪，原始設計檔不公開。">For confidentiality, the screens in this case study carry the app’s sample data, and the Positions and Account frames are redrawn from the design record. Original design files are kept private.</p></div>
+  <div class="wrap case-disclosure"><p data-zh="依守秘義務，本案例畫面使用產品的範例數據，其中持倉與帳戶兩幀依設計紀錄重繪，原始設計檔不公開。">For confidentiality, the screens in this case study carry the app's sample data, and the Positions and Account frames are redrawn from the design record. Original design files are kept private.</p></div>
 
   <section class="chap brief">
     <div class="wrap chap-grid">
@@ -86,7 +86,7 @@
     </div>
     <div class="wrap chap-grid">
       <div class="rail mono" data-zh="挑戰" data-ja="課題">Challenge</div>
-      <div class="body"><p class="big" data-zh="報價、持倉和下單動作擠在同一個小畫面上，每一項都要能一眼讀完，順序還要對得上交易者實際查看的次序。">Quotes, positions and order actions share one small screen. Each has to be readable in a single glance, in the order a trader actually checks them.</p></div>
+      <div class="body"><p class="big" data-zh="報價、持倉和下單動作擠在同一個小畫面上，每一項都要能一眼讀完，順序還要對得上交易者實際查看的次序。">Quotes, positions and order actions share one small screen. A trader reads them in that order under time pressure, so the layout has to match the checking order, not fight it.</p></div>
     </div>
     <div class="wrap chap-grid">
       <div class="rail mono" data-zh="角色" data-ja="役割">Role</div>
@@ -95,7 +95,7 @@
     <div class="wrap chap-grid">
       <div class="rail mono" data-zh="限制" data-ja="制約">Constraints</div>
       <div class="body">
-        <ul class="roles" role="list">
+        <ul class="roles">
           <li data-zh="交付物是 Figma 設計加元件規格，不是截圖標註。">Delivery was Figma designs plus component specifications, not annotated screenshots.</li>
           <li data-zh="協作橫跨日本與台灣兩地，全程非同步。">Collaboration ran asynchronously across two locations, Japan and Taiwan.</li>
           <li data-zh="交易畫面要在價格即時跳動的情況下維持好掃讀。">Trading screens had to stay scannable while live prices kept changing underneath.</li>
@@ -112,7 +112,7 @@
           <h2 data-zh="先定閱讀順序，再談造型。">Reading order first, then styling.</h2>
         </div>
       </div>
-      <div class="cs-body"><ul class="principles" role="list">
+      <div class="cs-body"><ul class="principles">
           <li><b data-zh="報價、持倉、下單排成一條閱讀線">Quotes, positions, orders in one reading order</b><span data-zh="交易版面重整後，三類資訊固定成一個順序，眼睛不用再找。">The trading layout was reorganized so the three kinds of information sit in a fixed sequence and the eye stops hunting.</span></li>
           <li><b data-zh="關鍵動作與狀態拉開層級">Key actions and states set apart</b><span data-zh="下單流程裡，主要動作和目前狀態用最強的對比，其餘資訊退後。">In the order flow, the primary action and the current state carry the strongest contrast on the screen; everything else steps back.</span></li>
           <li><b data-zh="帳戶導覽照使用頻率排">Account navigation follows task frequency</b><span data-zh="入金、出金與帳戶設定放到帳戶區最前面，其餘功能收進下一層。">Deposit, withdrawal and account settings were pulled to the front of the account section; the rest sits one level deeper.</span></li>
@@ -128,7 +128,7 @@
           <h2 data-zh="八個月，三條工作線，一種交付格式。">Eight months, three workstreams, one handoff format.</h2>
         </div>
       </div>
-      <ol class="flow-steps" role="list">
+      <ol class="flow-steps">
         <li><b data-zh="起點">Starting point</b><span data-zh="報價、持倉與下單資訊在同一畫面互相搶注意力。">Trading screens where quotes, positions and order information competed for attention.</span></li>
         <li><b data-zh="版面">Layout</b><span data-zh="把交易畫面重整成固定的閱讀順序。">Reorganized the trading screens into a stable reading order.</span></li>
         <li><b data-zh="下單流程">Order flow</b><span data-zh="重排視覺層級，動作與狀態先被看到。">Reworked the hierarchy so actions and states read first.</span></li>
@@ -144,10 +144,10 @@
         <div class="rail mono" data-zh="畫面盤點">Screens</div>
         <div>
           <h2 data-zh="本案例收錄的六幀畫面。">Six screens in this case study.</h2>
-          <p data-zh="畫面不含個人資料，帳號與餘額都是產品的範例數值。">Personal data does not appear on these screens; account numbers and balances are the app’s sample values.</p>
+          <p data-zh="畫面不含個人資料，帳號與餘額都是產品的範例數值。">Personal data does not appear on these screens; account numbers and balances are the app's sample values.</p>
         </div>
       </div>
-      <ol class="journey" role="list">
+      <ol class="journey">
         <li><figure><img src="../assets/img/moneta-home.webp" srcset="../assets/img/moneta-home-400.webp 400w, ../assets/img/moneta-home.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="Moneta Markets markets screen with watchlist and account summary" loading="lazy" decoding="async"><figcaption><p class="jt"><i>01</i><b data-zh="行情">Markets</b></p><span data-zh="自選、報價與帳戶摘要在同一畫面。">Watchlist, quotes and the account summary on one screen.</span></figcaption></figure></li>
         <li><figure><img src="../assets/img/moneta-trade.webp" srcset="../assets/img/moneta-trade-400.webp 400w, ../assets/img/moneta-trade.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="Moneta Markets place order screen with market order selected" loading="lazy" decoding="async"><figcaption><p class="jt"><i>02</i><b data-zh="下單">Place order</b></p><span data-zh="市價與掛單、手數、保證金與停利在同一流程。">Market and pending orders, volume, margin and take-profit in one flow.</span></figcaption></figure></li>
         <li><figure><img src="../assets/img/moneta-positions.webp" srcset="../assets/img/moneta-positions-400.webp 400w, ../assets/img/moneta-positions.webp 750w" sizes="(max-width: 560px) 45vw, 300px" width="750" height="1624" alt="Moneta Markets open positions screen with floating profit and loss" loading="lazy" decoding="async"><figcaption><p class="jt"><i>03</i><b data-zh="持倉">Positions</b></p><span data-zh="未平倉部位逐列列出進場價、現價與浮動損益。此幀依設計紀錄重繪。">Open positions with entry price, current price and floating P&amp;L per row. This frame is redrawn from the design record.</span></figcaption></figure></li>
@@ -166,8 +166,8 @@
           <h2 data-zh="限制改變了什麼。">What the constraints changed.</h2>
         </div>
       </div>
-      <ul class="tradeoffs" role="list">
-        <li><b data-zh="用範例數據，不用遮蔽截圖">Sample data over masked screenshots</b><span data-zh="展示畫面用產品範例數值，完整版面得以保留，不必被遮蔽塊蓋住。">The shown screens use the app’s sample values, so full layouts stay visible instead of being covered by masking blocks.</span></li>
+      <ul class="tradeoffs">
+        <li><b data-zh="用範例數據，不用遮蔽截圖">Sample data over masked screenshots</b><span data-zh="展示畫面用產品範例數值，完整版面得以保留，不必被遮蔽塊蓋住。">The shown screens use the app's sample values, so full layouts stay visible instead of being covered by masking blocks.</span></li>
         <li><b data-zh="意圖寫進規格裡">Specifications carry the intent</b><span data-zh="團隊非同步合作，設計決定寫進元件規格，不靠會議口頭說明。">Because the team worked asynchronously, decisions were written into the component specifications rather than explained on calls.</span></li>
         <li><b data-zh="深度留給低頻任務">Depth is spent on rare tasks</b><span data-zh="常用任務放在帳戶區表面，低頻功能多一層點擊無妨。">Frequent tasks sit at the surface of the account section; infrequent ones accept an extra tap.</span></li>
       </ul>
@@ -177,8 +177,8 @@
   <section class="chap result">
     <div class="wrap chap-grid">
       <div class="rail mono" data-zh="結果" data-ja="結果">Result</div>
-      <div class="body"><p class="big" data-zh="八個月的成果是一份工程團隊不必開會就能照著建置的交付。交易版面、下單流程與帳戶導覽以 Figma 設計與元件規格交付，設計決定寫進規格裡，因為團隊在日本與台灣兩地非同步合作。三條工作線共用一種交付格式，台灣團隊每次收到的都是同一種檔案。本案例不宣稱轉換數字，主張的是三條工作線完整可建置的交付。">The outcome of the eight months is a handoff the engineering team could build from without meetings. Trading layout, order flow and account navigation were delivered as Figma designs with component specifications, and the decisions were written into the specifications because the team worked asynchronously between Japan and Taiwan. Three workstreams ran on one handoff format, so the Taiwan team received the same kind of file every time. No conversion figures are claimed for this work. The claim is a complete, buildable delivery across the three workstreams.</p>
-        <ul class="ledger u-mt16" role="list"><li><b>8</b><span data-zh="個月合約期間">months on contract</span></li><li><b>3</b><span data-zh="條工作線">workstreams</span></li><li><b>6</b><span data-zh="幀本案例畫面">screens in this case study</span></li></ul>
+      <div class="body"><p class="big" data-zh="八個月的成果是一份工程團隊不必開會就能照著建置的交付。交易版面、下單流程與帳戶導覽以 Figma 設計與元件規格交付，設計決定寫進規格裡，因為團隊在日本與台灣兩地非同步合作。三條工作線共用一種交付格式，台灣團隊每次收到的都是同一種檔案。本案例不宣稱轉換數字，主張的是三條工作線完整可建置的交付。">Eight months produced a handoff the Taiwan team could build from the files alone, with no meeting needed to explain it. Trading layout, order flow and account navigation were delivered as Figma designs with component specifications, and the decisions were written into the specifications because the team worked asynchronously between Japan and Taiwan. Three workstreams ran on one handoff format, so the Taiwan team received the same kind of file every time. No conversion figures are claimed for this work. The claim is a complete, buildable delivery across the three workstreams.</p>
+        <ul class="ledger u-mt16"><li><b>8</b><span data-zh="個月合約期間">months on contract</span></li><li><b>3</b><span data-zh="條工作線">workstreams</span></li><li><b>6</b><span data-zh="幀本案例畫面">screens in this case study</span></li></ul>
         <p class="copy u-mt16"><a href="https://play.google.com/store/apps/details?id=cn.com.moneta" target="_blank" rel="noopener" data-zh="Moneta Markets AppTrader 已在 iOS 與 Android 上架。">Moneta Markets AppTrader ships on iOS and Android.</a></p>
       </div>
     </div>
@@ -186,11 +186,12 @@
 
   <section class="chap project-cta" aria-label="Project inquiries">
     <div class="wrap chap-grid">
-      <div class="rail mono" data-zh="下一步" data-ja="次のステップ">Next step</div>
-      <div class="body">
+      <span class="rail lbl" data-zh="聯絡" data-ja="連絡">Contact</span>
+      <div class="body" data-glass="card">
         <h2 data-zh="有類似的專案嗎？" data-ja="似たプロジェクトをお考えですか">Have a similar project?</h2>
-        <p data-zh="告訴我你的產品、想做的範圍和預計時程。我會在一個工作日內回覆；不適合就直說，並附費用評估。" data-ja="作っているもの、必要な範囲、希望時期を教えてください。1営業日以内に返信します。合わない場合はその旨を率直にお伝えし、費用の目安も添えます。">Tell me what you are building, what needs work and when you need it. I reply within one business day, tell you plainly if I am not the right fit, and include a cost estimate either way.</p>
-        <div class="hero-cta"><a class="btn" href="mailto:harry61033@gmail.com?subject=Project%20inquiry"><span data-zh="寄信給 Roy" data-ja="Royにメール">Email Roy</span><span class="ar" aria-hidden="true"></span></a><a class="btn ghost" href="../index.html#services"><span data-zh="查看服務與費率" data-ja="サービスと料金はこちら">See services and rates</span><span class="ar" aria-hidden="true"></span></a></div>
+        <p data-zh="告訴我你的產品、想做的範圍和預計時程。我會在一個工作日內回覆是否適合承接，以及費用評估。" data-ja="作っているもの、必要な範囲、希望時期を教えてください。対応可否と費用の目安を1営業日以内に返信します。">Tell me what you are building, what needs work and when you need it. I reply within one business day with an honest assessment of fit and cost.</p>
+        <a class="btn" href="mailto:harry61033@gmail.com?subject=Project%20inquiry"><span data-zh="寄信給 Roy" data-ja="Royにメール">Email Roy</span><span class="ar" aria-hidden="true"></span></a>
+        <a class="btn ghost" href="../index.html#rates"><span data-zh="查看服務與費率" data-ja="サービスと料金はこちら">See services and rates</span><span class="ar" aria-hidden="true"></span></a>
       </div>
     </div>
   </section>
@@ -199,19 +200,18 @@
     <div class="wrap">
       <a class="next-case" href="startrader.html">
         <div>
-          <span class="mono" data-zh="下一個案例" data-ja="次のケーススタディ">Next case study</span>
+          <span class="mono" data-zh="下一個案例">Next case study</span>
           <div class="next-title">STARTRADER</div>
         </div>
         <span class="ar" aria-hidden="true"></span>
       </a>
+      <footer class="foot mono">
+        <span>&copy; 2026 Roy Xiong</span>
+        <span data-zh="日本 · JST">Based in Japan · JST</span><span class="jst-clock" aria-hidden="true"></span>
+        <a href="../index.html#work" data-zh="返回作品列表">All work</a>
+      </footer>
     </div>
   </section>
 </main>
-<footer class="wrap foot mono">
-        <span>&copy; 2026 Roy Xiong</span>
-        <span class="foot-loc"><span data-zh="日本 · JST" data-ja="日本 · JST">Based in Japan · JST</span><span class="jst-clock" aria-hidden="true"></span></span>
-        <a href="../index.html#work" data-zh="返回作品列表" data-ja="作品一覧に戻る">All work</a>
-      </footer>
-
 </body>
 </html>

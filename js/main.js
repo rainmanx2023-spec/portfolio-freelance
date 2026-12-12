@@ -35,21 +35,12 @@
       el.setAttribute('aria-label', lang === 'zh' ? (el.dataset.zhLabel || el.dataset.enLabel) : lang === 'ja' ? (el.dataset.jaLabel || el.dataset.enLabel) : el.dataset.enLabel);
     });
     $$('img[data-zh-alt],img[data-ja-alt]').forEach((img) => {
-      if (!img.dataset.enAlt) img.dataset.enAlt = img.alt;
+      if (img.dataset.enAlt === undefined) img.dataset.enAlt = img.alt;
       img.alt = lang === 'zh' ? (img.dataset.zhAlt || img.dataset.enAlt) : lang === 'ja' ? (img.dataset.jaAlt || img.dataset.enAlt) : img.dataset.enAlt;
     });
     const te = $('meta[name="title-en"]');
     const tm = $('meta[name="title-' + lang + '"]');
     if (te) d.title = tm ? tm.content : te.content;
-    const swapMeta = (sel, name) => {
-      const el = $(sel); if (!el) return;
-      if (!el.dataset.enContent) el.dataset.enContent = el.content;
-      const alt = $('meta[name="' + name + '-' + lang + '"]');
-      el.content = alt ? alt.content : el.dataset.enContent;
-    };
-    swapMeta('meta[property="og:title"]', 'title');
-    swapMeta('meta[name="description"]', 'description');
-    swapMeta('meta[property="og:description"]', 'description');
     $$('[data-ja-only]').forEach((el) => { el.hidden = lang !== 'ja'; });
     $$('[data-zh],[data-ja]').forEach((el) => {
       if (lang === 'ja' && !el.dataset.ja) el.setAttribute('lang', 'en');
@@ -121,7 +112,6 @@
     let p = 0.5, target = 0.5, raf = 0, dragging = false;
     const apply = () => {
       wipe.style.setProperty('--p', p.toFixed(4));
-      range.style.setProperty('--rp', p.toFixed(4));
       range.value = String(Math.round(p * 100));
     };
     const tick = () => {
@@ -143,10 +133,7 @@
     apply();
     onReduce.push(() => { cancelAnimationFrame(raf); raf = 0; p = target; apply(); });
     range.addEventListener('input', () => go(Number(range.value) / 100, true));
-    // native image drag would fire pointercancel mid-swipe and kill the drag; block it structurally
-    wipe.addEventListener('dragstart', (e) => e.preventDefault());
     wipe.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
       dragging = true;
       wipe.setPointerCapture(e.pointerId);
       go(ratioFromX(e.clientX), true);
@@ -242,7 +229,7 @@
   document.addEventListener('langchange', syncDialogLabels);
   function open(i, trigger) {
     if (lb.classList.contains('open')) return;
-    opener = (trigger && trigger.dataset && trigger.dataset.returnFocusId && document.getElementById(trigger.dataset.returnFocusId)) || trigger;
+    opener = trigger;
     show(i);
     lb.classList.add('open');
     closeButton.focus();
@@ -283,12 +270,13 @@
   document.addEventListener('keydown', function (e) {
     if (!lb.classList.contains('open')) return;
     if (e.key === 'Tab') {
-      var current = controls.indexOf(document.activeElement);
+      var visible = controls.filter(function (b) { return b && !b.hidden; });
+      var current = visible.indexOf(document.activeElement);
       var next = current === -1
-        ? (e.shiftKey ? controls.length - 1 : 0)
-        : (current + (e.shiftKey ? -1 : 1) + controls.length) % controls.length;
+        ? (e.shiftKey ? visible.length - 1 : 0)
+        : (current + (e.shiftKey ? -1 : 1) + visible.length) % visible.length;
       e.preventDefault();
-      controls[next].focus();
+      visible[next].focus();
       return;
     }
     if (e.key === 'Escape') {

@@ -1,0 +1,319 @@
+/* Liquid glass layer, freelance variant only. Loaded after css/style.css by build_freelance.py.
+   Every colour below the token block goes through a custom property (benchmark C1).
+   Contrast basis: glass tints are dark and near-opaque, so text ratios hold over any backdrop,
+   including a pure-white frame behind the glass. Worst-case composites over white:
+   nav tint (44,45,44) on-glass 11.904:1, on-glass-mute 9.146:1, g-accent 5.967:1;
+   card tint (60,61,60) on-glass 9.371:1, on-glass-mute 7.200:1, g-accent 4.697:1,
+   focus ring 9.371:1; ghost fill over card (74,76,73) on-glass 7.506:1. WCAG 2.2,
+   no rounding. Recomputed fix round 1.
+   Navigation chrome is frosted only (no SVG refraction) so scrolled text stays clean;
+   refraction is reserved for cards and controls over imagery. Without JavaScript the CSS
+   backdrop blur below is the finished state. Geometry is identical with and without script. */
+
+/* ---------- glass tokens ---------- */
+:root{
+  --g-tint-nav-1:rgba(30,32,30,.94);
+  --g-tint-nav-2:rgba(13,14,13,.96);
+  --g-tint-card-1:rgba(38,40,38,.90);
+  --g-tint-card-2:rgba(16,17,16,.94);
+  --g-solid:#171816;
+  --on-glass:#F2EEE3;
+  --on-glass-mute:#D8D2C2;
+  --g-accent:#FF8A66;
+  --g-accent-solid:#C23A20;
+  --g-accent-press:#A82E1A;
+  --g-line:rgba(242,238,227,.30);
+  --g-ring:rgba(242,238,227,.60);
+  --g-btn-bg:rgba(242,238,227,.08);
+  --g-highlight:rgba(255,255,255,.20);
+  --g-highlight-2:rgba(255,255,255,.05);
+  --g-shadow:0 1px 2px rgba(0,0,0,.30),0 12px 32px rgba(0,0,0,.32),0 32px 64px rgba(0,0,0,.28);
+  --g-focus:#F2EEE3;
+  --g-focus-shadow:#0E0F0E;
+  --g-radius:28px;
+  --g-radius-lg:32px;
+  --g-radius-btn:12px;
+  --g-gap-s:12px;
+  --g-gap-m:24px;
+  --g-radius-nav:20px;
+  --g-radius-pill:999px;
+  --g-blur:blur(14px) saturate(1.2);
+  --t-fast:150ms;
+  --t-mid:250ms;
+}
+
+/* ---------- shared glass surfaces ---------- */
+.hdr,.thumb{
+  color:var(--on-glass);
+  background:linear-gradient(180deg,var(--g-tint-nav-1),var(--g-tint-nav-2));
+  -webkit-backdrop-filter:var(--g-blur);
+  backdrop-filter:var(--g-blur);
+  border:1px solid transparent;
+  box-shadow:inset 0 1px 0 var(--g-highlight),inset 0 -1px 0 var(--g-highlight-2),inset 0 0 0 1px var(--g-line),var(--g-shadow);
+}
+.hero-cta,.freelance-strip-in,.svc li,.rates-copy,.contact-card,.project-cta .body,.recruiter-card{
+  color:var(--on-glass);
+  background:linear-gradient(180deg,var(--g-tint-card-1),var(--g-tint-card-2));
+  -webkit-backdrop-filter:var(--g-blur);
+  backdrop-filter:var(--g-blur);
+  border:1px solid transparent;
+  box-shadow:inset 0 1px 0 var(--g-highlight),inset 0 -1px 0 var(--g-highlight-2),inset 0 0 0 1px var(--g-line),var(--g-shadow);
+}
+
+/* ---------- type and scroll behaviour corrections ---------- */
+body{line-height:1.55}
+.jst-clock{display:inline-block;min-width:8ch;text-align:right;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.giant{overflow-wrap:anywhere}
+.giant .wm,.giant .wi{overflow-wrap:anywhere}
+html{overflow-x:clip}
+@media (min-width:861px){
+  html{scroll-padding-top:calc(var(--hdr) + 28px)}
+}
+@media (max-width:860px){
+  html{scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+
+/* ---------- header: floating glass pill aligned to the content column ---------- */
+.hdr{border-radius:0}
+@media (min-width:861px){
+  .hdr{
+    top:var(--g-gap-s);
+    left:calc(max(0px,(100vw - var(--max)) / 2) + var(--pad));
+    right:calc(max(0px,(100vw - var(--max)) / 2) + var(--pad));
+    border-radius:var(--g-radius-nav);
+  }
+  .hdr .wrap{padding-inline:var(--g-gap-m)}
+}
+.hdr .brand{color:var(--on-glass)}
+.hdr .nav a,.hdr .lang button{color:var(--on-glass-mute)}
+.hdr .nav a[aria-current="page"],.hdr .nav a[aria-current="true"],.hdr .lang button[aria-pressed="true"]{color:var(--on-glass)}
+.hdr .nav a[aria-current="true"]::after{transform:scaleX(1)}
+.hdr .nav a::after{transition-duration:150ms}
+.hdr .nav a:hover::after{transition-duration:250ms}
+@media (hover:hover) and (pointer:fine){
+  .hdr .nav a:hover,.hdr .lang button:hover{color:var(--on-glass)}
+}
+
+/* ---------- mobile thumb navigation: floating glass pill on the content margin ---------- */
+@media (max-width:860px){
+  .thumb{
+    left:var(--pad);right:var(--pad);
+    bottom:calc(16px + env(safe-area-inset-bottom));
+    border-radius:var(--g-radius-nav);
+    padding:0 8px;gap:8px;
+  }
+  .thumb a{color:var(--on-glass-mute)}
+  .thumb a[aria-current="page"],.thumb a[aria-current="true"]{
+    color:var(--on-glass);
+    box-shadow:inset 0 -2px 0 var(--g-accent);
+  }
+  .thumb a+a{box-shadow:-1px 0 0 var(--g-line)}
+  .thumb a[aria-current="page"]+a,.thumb a[aria-current="true"]+a{box-shadow:-1px 0 0 var(--g-line)}
+  body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+}
+
+/* ---------- press feedback: distinct from hover, live on touch ---------- */
+.btn,.ctab,.nav a,.lang button,.thumb a,.tlink,.mail,.brand,.work-row{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn{transition:background-color var(--t-fast) var(--ease-ui),color var(--t-fast) var(--ease-ui),transform 150ms var(--ease-ui)}
+.ctab{transition:color var(--t-fast) var(--ease-ui),box-shadow var(--t-fast) var(--ease-ui),transform 150ms var(--ease-ui)}
+.nav a,.lang button,.thumb a,.tlink,.brand{transition:color var(--t-fast) var(--ease-ui),transform 150ms var(--ease-ui)}
+.btn:not(:disabled):active{transform:scale(.96);background:var(--g-accent-press);color:var(--on-accent)}
+.hero-cta .btn.ghost:not(:disabled):active,.rates-cta .btn.ghost:not(:disabled):active,.project-cta .btn.ghost:not(:disabled):active{transform:scale(.96);background:var(--on-glass-mute);color:var(--c-bg);box-shadow:none}
+.ctab:not(:disabled):active{transform:scale(.96);color:var(--on-glass)}
+.nav a:active,.lang button:active,.thumb a:active,.tlink:active,.brand:active{transform:scale(.97);color:var(--on-glass)}
+
+/* ---------- buttons inside glass: concentric radius, compliant hover fill ---------- */
+.btn{border-radius:var(--g-radius-btn)}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{background:var(--g-accent-solid);color:var(--on-accent)}
+}
+.hero-cta .btn.ghost,.rates-cta .btn.ghost,.project-cta .btn.ghost{
+  background:var(--g-btn-bg);color:var(--on-glass);box-shadow:inset 0 0 0 1px var(--g-ring);
+}
+@media (hover:hover) and (pointer:fine){
+  .hero-cta .btn.ghost:hover,.rates-cta .btn.ghost:hover,.project-cta .btn.ghost:hover{
+    background:var(--on-glass);color:var(--c-bg);box-shadow:none;
+  }
+}
+
+/* ---------- hero call-to-action card ---------- */
+.hero-cta{
+  width:fit-content;max-width:100%;
+  padding:16px;border-radius:var(--g-radius);
+  align-items:center;gap:var(--g-gap-s);
+}
+
+/* ---------- hero screen switcher: glass pills ---------- */
+.hero-ctl .ctab{
+  border-radius:var(--g-radius-pill);
+  background:linear-gradient(180deg,var(--g-tint-card-1),var(--g-tint-card-2));
+  -webkit-backdrop-filter:var(--g-blur);
+  backdrop-filter:var(--g-blur);
+  box-shadow:inset 0 1px 0 var(--g-highlight),inset 0 0 0 1px var(--g-ring);
+  color:var(--on-glass-mute);
+}
+.hero-ctl .ctab[aria-pressed="true"]{
+  color:var(--on-glass);
+  box-shadow:inset 0 1px 0 var(--g-highlight),inset 0 0 0 1px var(--g-ring),inset 0 -2px 0 var(--g-accent);
+}
+@media (hover:hover) and (pointer:fine){
+  .hero-ctl .ctab:hover{color:var(--on-glass)}
+}
+
+/* ---------- freelance strip ---------- */
+.freelance-strip{background:transparent;border-top:0;border-bottom:0;padding-block:8px}
+.freelance-strip-in{border-radius:var(--g-radius);padding:20px 24px}
+.freelance-strip p{color:var(--on-glass)}
+.freelance-strip .tlink{color:var(--on-glass-mute)}
+@media (hover:hover) and (pointer:fine){
+  .freelance-strip .tlink:hover{color:var(--on-glass)}
+}
+
+/* ---------- service cards: two-row interior, no dead column ---------- */
+.svc li{
+  border-radius:var(--g-radius);
+  padding:clamp(24px,3vw,36px);
+  margin-bottom:var(--g-gap-m);
+  grid-template-columns:minmax(0,4fr) minmax(0,8fr);
+  grid-template-areas:"h s" "d d";
+  align-items:center;
+  row-gap:20px;
+}
+.svc li::after{content:none}
+.svc h3{grid-area:h;color:var(--on-glass)}
+.svc li>p{grid-area:s;color:var(--on-glass-mute)}
+.svc-detail{
+  grid-area:d;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:16px clamp(24px,4vw,64px);
+  box-shadow:inset 0 1px 0 var(--g-line);
+  padding-top:16px;
+}
+.svc-detail p{color:var(--on-glass-mute)}
+@media (max-width:860px){
+  .svc li{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "s" "d";align-items:start}
+  .svc-detail{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---------- pricing card: grid-aligned, measure capped, actions in their own column ---------- */
+.rates-copy{
+  border-radius:var(--g-radius);
+  padding:clamp(24px,3.5vw,40px);
+  max-width:none;
+  display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  gap:var(--g-gap-m) clamp(24px,4vw,64px);
+  align-items:center;
+}
+.rates-main h3{color:var(--on-glass)}
+.rates-main p{color:var(--on-glass-mute);max-width:52ch}
+.rates-cta{display:flex;flex-direction:column;align-items:stretch;gap:var(--g-gap-s)}
+.rates-cta .btn{justify-content:center;text-align:center}
+.rates-cta .btn>span:first-child{text-align:center}
+@media (max-width:860px){
+  .rates-copy{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---------- contact card: facts carry the right column ---------- */
+.contact-card{border-radius:var(--g-radius-lg);padding:clamp(24px,4vw,48px);margin-top:clamp(28px,4vw,52px)}
+.contact-card .mail{margin-top:0;color:var(--on-glass)}
+.contact-card .mail::after{background:var(--g-line);transform:scaleX(1)}
+.contact-card .mail:hover::after,.contact-card .mail:focus-visible::after{background:var(--g-accent)}
+.contact-card .contact-grid p{color:var(--on-glass-mute)}
+.contact-side{display:grid;gap:20px;align-content:start}
+.contact-facts{display:grid;gap:16px}
+.contact-facts dt{font-size:var(--fs-label);color:var(--on-glass-mute);margin-bottom:4px}
+.contact-facts dd{color:var(--on-glass)}
+.contact-side .tlink{color:var(--on-glass-mute);justify-self:start}
+@media (hover:hover) and (pointer:fine){
+  .contact-side .tlink:hover{color:var(--on-glass)}
+}
+
+/* ---------- case pages: project summary and closing call to action ---------- */
+.recruiter-card{border-radius:var(--g-radius)}
+.recruiter-card h2{color:var(--g-accent);text-transform:none;letter-spacing:0;font-size:15px}
+.recruiter-grid dt{color:var(--on-glass);text-transform:none;letter-spacing:0}
+.recruiter-grid dd{color:var(--on-glass-mute)}
+.project-cta .body{border-radius:var(--g-radius);padding:clamp(24px,3vw,40px)}
+.project-cta h2{color:var(--on-glass)}
+.project-cta p{color:var(--on-glass-mute)}
+.project-cta .btn+.btn{margin-left:var(--g-gap-s)}
+@media (max-width:620px){
+  .project-cta .btn+.btn{margin-left:0}
+  .project-cta .btn{display:flex;width:fit-content;max-width:100%}
+}
+
+/* ---------- case-page controls: visible image focus, slider track at 3:1 ---------- */
+.screen-shot img:focus-visible,.gallery img:focus-visible,.journey img:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;
+}
+input[type="range"]::-webkit-slider-runnable-track{background:var(--c-ink-2)}
+input[type="range"]::-moz-range-track{background:var(--c-ink-2)}
+
+/* ---------- view transitions: component tier, exit faster than entrance ---------- */
+::view-transition-old(root){animation-duration:240ms}
+::view-transition-new(root){animation-duration:360ms}
+
+/* ---------- focus on glass: bright perimeter plus dark halo, visible on light and dark ---------- */
+.hdr :focus-visible,.hero-cta :focus-visible,.hero-ctl :focus-visible,
+.freelance-strip :focus-visible,.svc :focus-visible,.rates-copy :focus-visible,
+.contact-card :focus-visible,.project-cta :focus-visible,.recruiter-card :focus-visible{
+  outline:2px solid var(--g-focus);outline-offset:3px;
+  box-shadow:0 0 0 5px var(--g-focus-shadow);
+}
+.thumb :focus-visible{
+  outline:2px solid var(--g-focus);outline-offset:3px;
+  box-shadow:0 0 0 8px var(--g-focus-shadow);
+}
+.hero-cta .btn.ghost:focus-visible,.rates-cta .btn.ghost:focus-visible,.project-cta .btn.ghost:focus-visible{
+  box-shadow:inset 0 0 0 1px var(--g-ring),0 0 0 5px var(--g-focus-shadow);
+}
+
+/* ---------- reduced transparency and reduced motion: solid surfaces, no refraction ---------- */
+@media (prefers-reduced-transparency:reduce){
+  .hdr,.thumb,.hero-cta,.freelance-strip-in,.svc li,.rates-copy,.contact-card,.project-cta .body,.recruiter-card,.hero-ctl .ctab{
+    color:var(--on-glass);background:var(--g-solid);
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .hdr,.thumb,.hero-cta,.freelance-strip-in,.svc li,.rates-copy,.contact-card,.project-cta .body,.recruiter-card,.hero-ctl .ctab{
+    color:var(--on-glass);background:var(--g-solid);
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+  .btn:not(:disabled):active,.btn.ghost:not(:disabled):active,.ctab:not(:disabled):active,
+  .nav a:active,.lang button:active,.thumb a:active,.tlink:active,.brand:active{transform:none}
+}
+
+/* ---------- forced colours: system surfaces keep a visible edge and state ---------- */
+@media (forced-colors:active){
+  .hdr,.thumb,.hero-cta,.freelance-strip-in,.svc li,.rates-copy,.contact-card,.project-cta .body,.recruiter-card,.hero-ctl .ctab{
+    background:Canvas;color:CanvasText;
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+    border:1px solid CanvasText;box-shadow:none;
+  }
+  .hero-ctl .ctab[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:-2px}
+  .thumb a[aria-current="page"],.thumb a[aria-current="true"]{outline:2px solid Highlight;outline-offset:-2px;box-shadow:none}
+  .hdr :focus-visible,.thumb :focus-visible,.hero-cta :focus-visible,.hero-ctl :focus-visible,
+  .freelance-strip :focus-visible,.svc :focus-visible,.rates-copy :focus-visible,
+  .contact-card :focus-visible,.project-cta :focus-visible,.recruiter-card :focus-visible{
+    outline:2px solid Highlight;box-shadow:none;
+  }
+}
+
+/* ---------- compact widths: cards keep their padding inside the layout margins ---------- */
+@media (max-width:560px){
+  .hero{padding-top:calc(var(--hdr) + 12px)}
+  .lead{margin-top:16px}
+  .hero-status{margin-top:12px}
+  .hero-cta{width:100%;margin-top:20px}
+  .hero-cta .btn{flex:1 1 100%;justify-content:center}
+  .svc li{padding:20px}
+  .freelance-strip-in{padding:16px 20px}
+  .giant{font-size:clamp(36px,12.5vw,60px)}
+  .hdr .wrap{padding-inline:16px}
+  .brand{font-size:18px;white-space:nowrap}
+  .lang{gap:8px}
+  .lang button{padding:0 8px}
+  .rates-cta .btn{flex:1 1 100%}
+}
