@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rainmanx2023-spec.github.io/portfolio/sitemap.xml
+Sitemap: https://rainmanx2023-spec.github.io/portfolio-freelance/sitemap.xml
