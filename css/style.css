@@ -679,3 +679,6 @@ html[lang="zh-Hant"] body,html[lang="ja"] body{line-height:1.75}
 .hero-proof{margin-top:12px;font-size:14px;line-height:1.6;opacity:.85;max-width:560px}
 
 .audit-note{max-width:880px;margin:24px auto;padding:0 20px}
+
+/* print: clean paper/PDF for clients */
+@media print{*,*::before,*::after{background:#fff!important;color:#000!important;box-shadow:none!important;text-shadow:none!important}nav,.menu-btn,button{display:none!important}a{text-decoration:underline}a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em;word-break:break-all}img,figure{max-width:100%!important;break-inside:avoid}h1,h2,h3{break-after:avoid}}
