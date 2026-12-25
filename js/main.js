@@ -41,6 +41,10 @@
     const te = $('meta[name="title-en"]');
     const tm = $('meta[name="title-' + lang + '"]');
     if (te) d.title = tm ? tm.content : te.content;
+    const dm = $('meta[name="description-' + lang + '"]');
+    const dd = $('meta[name="description"]');
+    if (dd && dm) { if (!dd.dataset.enDesc) dd.dataset.enDesc = dd.content; dd.content = dm.content; }
+    else if (dd && dd.dataset.enDesc) dd.content = dd.dataset.enDesc;
     $$('[data-ja-only]').forEach((el) => { el.hidden = lang !== 'ja'; });
     $$('[data-zh],[data-ja]').forEach((el) => {
       if (lang === 'ja' && !el.dataset.ja) el.setAttribute('lang', 'en');
