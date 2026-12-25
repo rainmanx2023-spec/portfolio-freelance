@@ -292,6 +292,13 @@
       </footer>
     </div>
   </section>
+<section class="sec" id="decision"><div class="wrap">
+<h2>One decision, in full: the confirmation step</h2>
+<p><b>Problem.</b> In the Vantage mobile flows I worked on at Hytech in 2024 (account opening, deposits, market, order entry, copy trading), the riskiest moment was not finding the order button. It was the second before confirming, when a trader has to check instrument, direction, size, margin and fees at once, often on a moving price.</p>
+<p><b>What I rejected.</b> A single dense confirmation sheet with every field at the same weight. It looks complete in a design review, but under time pressure nothing stands out, so the check the sheet exists for does not happen. I also rejected hiding fees and margin behind an expandable row: the numbers that change the decision cannot sit one tap deeper than the confirm action.</p>
+<p><b>Trade-off I chose.</b> Confirmation screens answer three questions in reading order — what am I buying, what is the worst case, how do I back out — with the cancel path visible without scrolling. That costs vertical space and pushes secondary detail lower. I accepted that cost, because a wrong order and a support ticket cost more than a longer sheet.</p>
+<p><b>Status, honestly.</b> This was employment design work at Hytech in 2024; I do not have access to production metrics, and I am not claiming conversion or error-rate results I cannot show. Amounts in the screens on this page are sample data.</p>
+</div></section>
 </main>
 </body>
 </html>
