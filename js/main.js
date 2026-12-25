@@ -45,6 +45,13 @@
     const dd = $('meta[name="description"]');
     if (dd && dm) { if (!dd.dataset.enDesc) dd.dataset.enDesc = dd.content; dd.content = dm.content; }
     else if (dd && dd.dataset.enDesc) dd.content = dd.dataset.enDesc;
+    [['meta[property="og:description"]', dm], ['meta[name="twitter:description"]', dm]].forEach(([sel, src]) => {
+      const el = $(sel); if (!el) return;
+      if (src) { if (!el.dataset.enDesc) el.dataset.enDesc = el.content; el.content = src.content; }
+      else if (el.dataset.enDesc) el.content = el.dataset.enDesc;
+    });
+    const ol = $('meta[property="og:locale"]');
+    if (ol) ol.content = lang === 'zh' ? 'zh_TW' : lang === 'ja' ? 'ja_JP' : 'en_US';
     $$('[data-ja-only]').forEach((el) => { el.hidden = lang !== 'ja'; });
     $$('[data-zh],[data-ja]').forEach((el) => {
       if (lang === 'ja' && !el.dataset.ja) el.setAttribute('lang', 'en');
