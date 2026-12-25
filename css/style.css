@@ -677,3 +677,5 @@ html[lang="zh-Hant"] body,html[lang="ja"] body{line-height:1.75}
 @media (prefers-reduced-motion:reduce){.outcome-jump,.w-decision{transition:none}}
 
 .hero-proof{margin-top:12px;font-size:14px;line-height:1.6;opacity:.85;max-width:560px}
+
+.audit-note{max-width:880px;margin:24px auto;padding:0 20px}

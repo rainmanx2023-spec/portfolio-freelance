@@ -1,0 +1,21 @@
+{
+  "name": "Roy Xiong — Fintech UX Audits",
+  "short_name": "Roy Xiong",
+  "start_url": ".",
+  "scope": ".",
+  "display": "browser",
+  "background_color": "#0B0D10",
+  "theme_color": "#0E0F0E",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
