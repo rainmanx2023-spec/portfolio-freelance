@@ -320,3 +320,7 @@ input[type="range"]::-moz-range-track{background:var(--c-ink-2)}
 
 /* print: clean paper/PDF for clients */
 @media print{*,*::before,*::after{background:#fff!important;color:#000!important;box-shadow:none!important;text-shadow:none!important}nav,.menu-btn,button{display:none!important}a{text-decoration:underline}a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em;word-break:break-all}img,figure{max-width:100%!important;break-inside:avoid}h1,h2,h3{break-after:avoid}}
+
+/* selection + mobile text default (2026-12-25) */
+::selection{background:#FF8A66;color:#171816}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
