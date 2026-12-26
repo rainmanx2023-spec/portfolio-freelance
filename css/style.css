@@ -272,7 +272,7 @@ html[lang="zh-Hant"] .big{font:500 var(--fs-big-zh)/1.5 var(--display)}
 .bezel{width:var(--ww);overflow:hidden}
 .wipe{position:relative;width:100%;--p:.5;overflow:hidden;touch-action:pan-y;cursor:ew-resize;background:var(--c-bg)}
 .wipe img{width:100%}
-.wipe .top{position:absolute;inset:0;height:100%;clip-path:inset(0 calc((1 - var(--p)) * 100%) 0 0)}
+.wipe .top{object-fit:cover;position:absolute;inset:0;height:100%;clip-path:inset(0 calc((1 - var(--p)) * 100%) 0 0)}
 /* the divider and knob ride full-width layers so they move by transform, never by left */
 .wipe .edge{position:absolute;top:0;bottom:0;left:0;width:100%;transform:translateX(calc(var(--p) * 100%));pointer-events:none}
 .wipe .edge::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:var(--accent)}
@@ -305,7 +305,7 @@ html[lang="zh-Hant"] .result .big{font-size:var(--fs-h2sm)}
   .trio{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .ledger li{grid-template-columns:minmax(0,1fr);gap:4px}
 }
-@media (max-width:560px){.phones .ph:nth-child(3){display:none}.ph{width:40vw}}
+@media (max-width:560px){.phones{flex-wrap:wrap}.ph{width:40vw}}
 
 /* ---------- lightbox ---------- */
 .lb{position:fixed;inset:0;z-index:200;background:var(--c-scrim);opacity:0;visibility:hidden;transition:opacity 160ms var(--ease-in),visibility 0s 160ms}
