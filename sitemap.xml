@@ -1,53 +1,89 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://rainmanx2023-spec.github.io/portfolio-freelance/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainmanx2023-spec.github.io/portfolio-freelance/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://rainmanx2023-spec.github.io/portfolio-freelance/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://rainmanx2023-spec.github.io/portfolio-freelance/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainmanx2023-spec.github.io/portfolio-freelance/"/>
+    <lastmod>2026-12-26</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://rainmanx2023-spec.github.io/portfolio-freelance/packages.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://rainmanx2023-spec.github.io/portfolio-freelance/work/moneta.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/moneta.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/moneta.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/moneta.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/moneta.html"/>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rainmanx2023-spec.github.io/portfolio-freelance/work/vt-markets.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/vt-markets.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/vt-markets.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/vt-markets.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/vt-markets.html"/>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rainmanx2023-spec.github.io/portfolio-freelance/work/vantage.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/vantage.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/vantage.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/vantage.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/vantage.html"/>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rainmanx2023-spec.github.io/portfolio-freelance/work/startrader.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/startrader.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/startrader.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/startrader.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/startrader.html"/>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rainmanx2023-spec.github.io/portfolio-freelance/work/daex.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/daex.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/daex.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/daex.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/daex.html"/>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rainmanx2023-spec.github.io/portfolio-freelance/work/graphic.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/graphic.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/graphic.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/graphic.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/graphic.html"/>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rainmanx2023-spec.github.io/portfolio-freelance/work/ai-workflow.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/ai-workflow.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/ai-workflow.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/ai-workflow.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/ai-workflow.html"/>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rainmanx2023-spec.github.io/portfolio-freelance/work/vantage-rebuild.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/vantage-rebuild.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/vantage-rebuild.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/vantage-rebuild.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rainmanx2023-spec.github.io/portfolio-freelance/work/vantage-rebuild.html"/>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>
